@@ -1764,16 +1764,72 @@ function updateQty(dishId, delta) {
     updateCartUI();
 }
 
+let overlayIgnorePopCount = 0;
+
+function isCartOpen() {
+    return Boolean(cartDrawer && cartDrawer.classList.contains('open'));
+}
+
+function isMobileNavOpen() {
+    return Boolean(mobileNavDrawer && mobileNavDrawer.classList.contains('translate-x-0'));
+}
+
+function isDishModalOpen() {
+    return Boolean(menuModal && menuModal.classList.contains('opacity-100'));
+}
+
 function syncBodyScrollLock() {
-    const anyOverlayOpen =
-        (cartDrawer && cartDrawer.classList.contains('open')) ||
-        (mobileNavDrawer && mobileNavDrawer.classList.contains('translate-x-0')) ||
-        (menuModal && menuModal.classList.contains('opacity-100'));
+    const anyOverlayOpen = isCartOpen() || isMobileNavOpen() || isDishModalOpen();
     document.body.style.overflow = anyOverlayOpen ? 'hidden' : '';
 }
 
-function openCartDrawer(immediate = false) {
-    closeMobileNav();
+function pushOverlayHistoryState(overlayName, extraState = {}) {
+    try {
+        const curState = (history.state && typeof history.state === 'object') ? history.state : {};
+        if (curState.__htOverlay === overlayName && (!extraState.__htModalDishId || curState.__htModalDishId === extraState.__htModalDishId)) {
+            return;
+        }
+        const nextState = { ...curState, ...extraState, __htOverlay: overlayName };
+        if (curState.__htOverlay) {
+            history.replaceState(nextState, '');
+        } else {
+            history.pushState(nextState, '');
+        }
+    } catch {
+        // Ignore in sandboxed/file contexts
+    }
+}
+
+function popOverlayHistoryState(overlayName) {
+    try {
+        if (history.state && history.state.__htOverlay === overlayName) {
+            overlayIgnorePopCount += 1;
+            setTimeout(() => {
+                if (overlayIgnorePopCount > 0) overlayIgnorePopCount -= 1;
+            }, 250);
+            history.back();
+        }
+    } catch {
+        // Ignore in sandboxed/file contexts
+    }
+}
+
+function clearOverlayHistoryState() {
+    try {
+        if (history.state && history.state.__htOverlay) {
+            const nextState = { ...history.state };
+            delete nextState.__htOverlay;
+            delete nextState.__htModalDishId;
+            history.replaceState(nextState, '');
+        }
+    } catch {
+        // Ignore in sandboxed/file contexts
+    }
+}
+
+function openCartDrawer(immediate = false, options = {}) {
+    const { skipHistory = false } = options;
+    closeMobileNav({ skipHistory: true });
     if (cartDrawer && cartDrawerOverlay) {
         if (immediate === true) {
             cartDrawer.style.transition = 'none';
@@ -1785,6 +1841,9 @@ function openCartDrawer(immediate = false) {
         if (stickyCartBtn) stickyCartBtn.setAttribute('aria-expanded', 'true');
         if (dockCartBtn) dockCartBtn.setAttribute('aria-expanded', 'true');
         syncBodyScrollLock();
+        if (!skipHistory) {
+            pushOverlayHistoryState('cart');
+        }
         if (immediate === true) {
             void cartDrawer.offsetWidth;
             requestAnimationFrame(() => {
@@ -1795,7 +1854,9 @@ function openCartDrawer(immediate = false) {
     }
 }
 
-function closeCartDrawerFunc() {
+function closeCartDrawerFunc(options = {}) {
+    if (!isCartOpen()) return;
+    const { fromPopstate = false, skipHistory = false } = options;
     if (cartDrawer && cartDrawerOverlay) {
         cartDrawer.classList.remove('open');
         cartDrawerOverlay.classList.remove('open');
@@ -1803,14 +1864,17 @@ function closeCartDrawerFunc() {
         if (stickyCartBtn) stickyCartBtn.setAttribute('aria-expanded', 'false');
         if (dockCartBtn) dockCartBtn.setAttribute('aria-expanded', 'false');
         syncBodyScrollLock();
+        if (!fromPopstate && !skipHistory) {
+            popOverlayHistoryState('cart');
+        }
     }
 }
 
-if (heroCartBtn) heroCartBtn.addEventListener('click', openCartDrawer);
-if (stickyCartBtn) stickyCartBtn.addEventListener('click', openCartDrawer);
-if (dockCartBtn) dockCartBtn.addEventListener('click', openCartDrawer);
-if (closeCartDrawer) closeCartDrawer.addEventListener('click', closeCartDrawerFunc);
-if (cartDrawerOverlay) cartDrawerOverlay.addEventListener('click', closeCartDrawerFunc);
+if (heroCartBtn) heroCartBtn.addEventListener('click', () => openCartDrawer(false));
+if (stickyCartBtn) stickyCartBtn.addEventListener('click', () => openCartDrawer(false));
+if (dockCartBtn) dockCartBtn.addEventListener('click', () => openCartDrawer(false));
+if (closeCartDrawer) closeCartDrawer.addEventListener('click', () => closeCartDrawerFunc());
+if (cartDrawerOverlay) cartDrawerOverlay.addEventListener('click', () => closeCartDrawerFunc());
 
 function showToast(dishName) {
     if (!toastEl || !toastFlavorEl) return;
@@ -1841,7 +1905,8 @@ if (toastViewCartBtn) {
 // 4. DISH DETAIL MODAL & VIP ACCOUNT MODAL + MOBILE NAV DRAWER
 // ============================================================================
 
-function openDishModal(dishId) {
+function openDishModal(dishId, options = {}) {
+    const { skipHistory = false } = options;
     const item = MENU_ITEMS.find(i => i.id === dishId);
     if (!item || !menuModal) return;
 
@@ -1866,10 +1931,14 @@ function openDishModal(dishId) {
         menuModalContainer.classList.add('scale-100');
     }
     syncBodyScrollLock();
+    if (!skipHistory) {
+        pushOverlayHistoryState('modal', { __htModalDishId: item.id });
+    }
 }
 
-function closeDishModalFunc() {
-    if (!menuModal) return;
+function closeDishModalFunc(options = {}) {
+    if (!menuModal || !isDishModalOpen()) return;
+    const { fromPopstate = false, skipHistory = false } = options;
     menuModal.classList.add('opacity-0', 'pointer-events-none');
     menuModal.classList.remove('opacity-100');
     if (menuModalContainer) {
@@ -1877,9 +1946,12 @@ function closeDishModalFunc() {
         menuModalContainer.classList.remove('scale-100');
     }
     syncBodyScrollLock();
+    if (!fromPopstate && !skipHistory) {
+        popOverlayHistoryState('modal');
+    }
 }
 
-if (closeMenuModal) closeMenuModal.addEventListener('click', closeDishModalFunc);
+if (closeMenuModal) closeMenuModal.addEventListener('click', () => closeDishModalFunc());
 if (menuModal) {
     menuModal.addEventListener('click', (e) => {
         if (e.target === menuModal) closeDishModalFunc();
@@ -1894,8 +1966,10 @@ if (modalAddBtn) {
     });
 }
 
-function openMobileNav() {
+function openMobileNav(options = {}) {
+    const { skipHistory = false } = options;
     if (!mobileNavDrawer || !mobileNavOverlay) return;
+    closeCartDrawerFunc({ skipHistory: true });
     mobileNavDrawer.classList.remove('translate-x-full');
     mobileNavDrawer.classList.add('translate-x-0');
     mobileNavOverlay.classList.remove('opacity-0', 'pointer-events-none');
@@ -1903,10 +1977,14 @@ function openMobileNav() {
     if (mobileNavOpenBtn) mobileNavOpenBtn.setAttribute('aria-expanded', 'true');
     if (stickyMobileNavOpenBtn) stickyMobileNavOpenBtn.setAttribute('aria-expanded', 'true');
     syncBodyScrollLock();
+    if (!skipHistory) {
+        pushOverlayHistoryState('nav');
+    }
 }
 
-function closeMobileNav() {
-    if (!mobileNavDrawer || !mobileNavOverlay) return;
+function closeMobileNav(options = {}) {
+    if (!mobileNavDrawer || !mobileNavOverlay || !isMobileNavOpen()) return;
+    const { fromPopstate = false, skipHistory = false } = options;
     mobileNavDrawer.classList.add('translate-x-full');
     mobileNavDrawer.classList.remove('translate-x-0');
     mobileNavOverlay.classList.add('opacity-0', 'pointer-events-none');
@@ -1914,14 +1992,46 @@ function closeMobileNav() {
     if (mobileNavOpenBtn) mobileNavOpenBtn.setAttribute('aria-expanded', 'false');
     if (stickyMobileNavOpenBtn) stickyMobileNavOpenBtn.setAttribute('aria-expanded', 'false');
     syncBodyScrollLock();
+    if (!fromPopstate && !skipHistory) {
+        popOverlayHistoryState('nav');
+    }
 }
 
-if (mobileNavOpenBtn) mobileNavOpenBtn.addEventListener('click', openMobileNav);
-if (stickyMobileNavOpenBtn) stickyMobileNavOpenBtn.addEventListener('click', openMobileNav);
-if (mobileNavCloseBtn) mobileNavCloseBtn.addEventListener('click', closeMobileNav);
-if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', closeMobileNav);
+if (mobileNavOpenBtn) mobileNavOpenBtn.addEventListener('click', () => openMobileNav());
+if (stickyMobileNavOpenBtn) stickyMobileNavOpenBtn.addEventListener('click', () => openMobileNav());
+if (mobileNavCloseBtn) mobileNavCloseBtn.addEventListener('click', () => closeMobileNav());
+if (mobileNavOverlay) mobileNavOverlay.addEventListener('click', () => closeMobileNav());
 mobileNavLinks.forEach(link => {
-    link.addEventListener('click', closeMobileNav);
+    link.addEventListener('click', () => {
+        clearOverlayHistoryState();
+        closeMobileNav({ skipHistory: true });
+    });
+});
+
+// Sync open drawers & modals cleanly with browser Back / Forward gestures
+window.addEventListener('popstate', (e) => {
+    if (overlayIgnorePopCount > 0) {
+        overlayIgnorePopCount -= 1;
+        return;
+    }
+    const targetOverlay = (e.state && e.state.__htOverlay) || null;
+    if (targetOverlay === 'cart') {
+        closeMobileNav({ skipHistory: true });
+        closeDishModalFunc({ skipHistory: true });
+        openCartDrawer(false, { skipHistory: true });
+    } else if (targetOverlay === 'nav') {
+        closeCartDrawerFunc({ skipHistory: true });
+        closeDishModalFunc({ skipHistory: true });
+        openMobileNav({ skipHistory: true });
+    } else if (targetOverlay === 'modal' && e.state.__htModalDishId) {
+        closeCartDrawerFunc({ skipHistory: true });
+        closeMobileNav({ skipHistory: true });
+        openDishModal(e.state.__htModalDishId, { skipHistory: true });
+    } else {
+        closeDishModalFunc({ fromPopstate: true });
+        closeCartDrawerFunc({ fromPopstate: true });
+        closeMobileNav({ fromPopstate: true });
+    }
 });
 
 // Unified Escape Key Dismiss
@@ -2140,10 +2250,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderFloatingGarnishes(initialItem.garnishes, false);
     }
 
-    // Re-sync cart on browser Back/Forward cache restore
-    window.addEventListener('pageshow', () => {
+    // Re-sync cart and overlay state on browser Back/Forward cache restore
+    window.addEventListener('pageshow', (e) => {
         cart = loadPersistedCart();
         updateCartUI();
+        if (e.persisted && !(history.state && history.state.__htOverlay)) {
+            closeCartDrawerFunc({ skipHistory: true });
+            closeMobileNav({ skipHistory: true });
+            closeDishModalFunc({ skipHistory: true });
+        }
     });
 
     // 2. Initialise Cart UI
