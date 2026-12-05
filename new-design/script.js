@@ -1,6 +1,6 @@
 /**
  * Happy Tummy — Interactive Engine, Motion Choreography & Clean UI State
- * 8 Wholesome, High-Protein & Gut-Friendly Dishes
+ * Wholesome, High-Protein & Gut-Friendly Kitchen Menu
  */
 
 let FREE_DELIVERY_THRESHOLD = 399;
@@ -1460,7 +1460,7 @@ function renderFullMenuPageGrid(filterCategory = 'all', highlightDishIdx = null,
                     : `Try natural cravings like &ldquo;high protein&rdquo;, &ldquo;cottage cheese&rdquo;, &ldquo;under 200&rdquo;, or &ldquo;sweet&rdquo;.`}
             </p>
             <div class="flex flex-wrap items-center justify-center gap-2">
-                ${hasCrossCategoryMatches ? `<button type="button" id="empty-switch-all-btn" class="px-4 py-2 rounded-full bg-[#0E6233] text-white text-xs font-bold hover:bg-[#094524] transition-colors">Search across All (8)</button>` : ''}
+                ${hasCrossCategoryMatches ? `<button type="button" id="empty-switch-all-btn" class="px-4 py-2 rounded-full bg-[#0E6233] text-white text-xs font-bold hover:bg-[#094524] transition-colors">Search across All (${MENU_ITEMS.length})</button>` : ''}
                 <button type="button" class="smart-suggest-chip px-3.5 py-2 rounded-full bg-[#EAF3EB] text-[#0E6233] text-xs font-semibold hover:bg-[#c6dfcb] transition-colors" data-query="high protein">High Protein</button>
                 <button type="button" class="smart-suggest-chip px-3.5 py-2 rounded-full bg-[#EAF3EB] text-[#0E6233] text-xs font-semibold hover:bg-[#c6dfcb] transition-colors" data-query="under 200">Under ₹200</button>
                 <button type="button" class="smart-suggest-chip px-3.5 py-2 rounded-full bg-[#EAF3EB] text-[#0E6233] text-xs font-semibold hover:bg-[#c6dfcb] transition-colors" data-query="sweet cacao">Sweet &amp; Zero Sugar</button>
@@ -2077,7 +2077,10 @@ if (checkoutBtn) {
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', async () => {
-    await hydrateFromCmsApi();
+    const cmsHydrated = await hydrateFromCmsApi();
+    if (!cmsHydrated) {
+        syncDynamicMenuCounts(null);
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     const dishParam = urlParams.get('dish');
@@ -2116,7 +2119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateShowcaseStage(initialItem, initialDishIdx);
     }
 
-    // 1. Initialise Landing Showcase (strictly max 5 dishes) OR Full Menu Page (all 8 dishes)
+    // 1. Initialise Landing Showcase (featured dishes up to limit) OR Full Menu Page (all live dishes)
     if (fullMenuGrid) {
         const catParam = urlParams.get('cat') || 'all';
         const highlightIdx = dishParam !== null && !isNaN(parseInt(dishParam, 10)) ? parseInt(dishParam, 10) : null;
@@ -2494,16 +2497,67 @@ function getByDotPath(obj, dotPath) {
     return dotPath.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
 }
 
+function syncDynamicMenuCounts(cms = null) {
+    const totalCount = MENU_ITEMS.length;
+    const featuredCount = Math.min(FEATURED_MENU_LIMIT, totalCount);
+    const dishWord = totalCount === 1 ? 'Dish' : 'Dishes';
+
+    document.querySelectorAll('[data-menu-count-label="menu"]').forEach((el) => {
+        el.textContent = `Menu (${totalCount})`;
+    });
+    document.querySelectorAll('[data-menu-count-label="full-nav"]').forEach((el) => {
+        el.textContent = `Full Menu (${totalCount})`;
+    });
+    document.querySelectorAll('[data-menu-count-label="full-footer"]').forEach((el) => {
+        el.textContent = `Full Signature Menu (${totalCount} ${dishWord})`;
+    });
+
+    const fullBtnBadge = document.getElementById('full-menu-count-badge');
+    if (fullBtnBadge) fullBtnBadge.textContent = `${totalCount} ${dishWord}`;
+
+    const fullPageEyebrow = document.getElementById('full-page-eyebrow');
+    if (fullPageEyebrow) {
+        const eyebrowBase = (cms && cms.menuCopy && cms.menuCopy.fullPageEyebrow)
+            ? cms.menuCopy.fullPageEyebrow
+            : 'THE COMPLETE KITCHEN LINEUP';
+        fullPageEyebrow.textContent = `${eyebrowBase} · ${totalCount} ${dishWord.toUpperCase()}`;
+    }
+
+    const fallbackCategories = [
+        { id: 'bowls', label: 'Bowls' },
+        { id: 'desi', label: 'Desi' },
+        { id: 'wraps', label: 'Wraps' }
+    ];
+    const categories = (cms && Array.isArray(cms.categories) && cms.categories.length > 0)
+        ? cms.categories
+        : fallbackCategories;
+
+    const hBar = document.getElementById('home-filter-bar');
+    if (hBar) {
+        hBar.innerHTML = `<button type="button" class="menu-filter-btn active px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="all" aria-pressed="true">Top Picks (${featuredCount})</button>` +
+            categories.map((cat) => `<button type="button" class="menu-filter-btn px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="${escapeHtml(cat.id)}" aria-pressed="false">${escapeHtml(cat.label)}</button>`).join('');
+    }
+
+    const fBar = document.getElementById('full-menu-filter-bar');
+    if (fBar) {
+        fBar.innerHTML = `<button type="button" class="full-menu-filter-btn active px-3.5 sm:px-4 min-h-[36px] sm:min-h-[38px] rounded-full text-[11.5px] sm:text-xs font-mono shrink-0" data-category="all" aria-pressed="true">All (${totalCount})</button>` +
+            categories.map((cat) => {
+                const count = MENU_ITEMS.filter((m) => m.category === cat.id).length;
+                return `<button type="button" class="full-menu-filter-btn px-3.5 sm:px-4 min-h-[36px] sm:min-h-[38px] rounded-full text-[11.5px] sm:text-xs font-mono shrink-0" data-category="${escapeHtml(cat.id)}" aria-pressed="false">${escapeHtml(cat.label)} (${count})</button>`;
+            }).join('');
+    }
+}
+
 async function hydrateFromCmsApi() {
     let cms;
     try {
         const res = await fetch('/api/cms', { cache: 'no-cache' });
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const json = await res.json();
         cms = json && json.content;
-        if (!cms || !Array.isArray(cms.dishes) || cms.dishes.length === 0) return;
+        if (!cms || !Array.isArray(cms.dishes) || cms.dishes.length === 0) return false;
     } catch {
-        return;
+        return false;
     }
 
     // 1. Update runtime pricing & homepage cap globals
@@ -2568,19 +2622,8 @@ async function hydrateFromCmsApi() {
         }
     });
 
-    // Update dynamic dish counts & nav counts
-    const totalCount = MENU_ITEMS.length;
-    const featuredCount = Math.min(FEATURED_MENU_LIMIT, totalCount);
-    const navCountEl = document.getElementById('home-menu-count-nav');
-    const stickyCountEl = document.getElementById('home-menu-count-sticky');
-    const fullBtnBadge = document.getElementById('full-menu-count-badge');
-    const fullPageEyebrow = document.getElementById('full-page-eyebrow');
-    if (navCountEl) navCountEl.textContent = `Menu (${totalCount})`;
-    if (stickyCountEl) stickyCountEl.textContent = `Menu (${totalCount})`;
-    if (fullBtnBadge) fullBtnBadge.textContent = `${totalCount} Dishes`;
-    if (fullPageEyebrow && cms.menuCopy) {
-        fullPageEyebrow.textContent = `${cms.menuCopy.fullPageEyebrow} · ${totalCount} DISHES`;
-    }
+    // Update dynamic dish counts, nav/footer labels & filter bars from live data
+    syncDynamicMenuCounts(cms);
 
     // Update hero cluster images if synced
     document.querySelectorAll('.bowl-hotspot[data-dish-index]').forEach((btn) => {
@@ -2611,23 +2654,7 @@ async function hydrateFromCmsApi() {
         });
     }
 
-    // 5. Rebuild dynamic Category Filter bars
-    if (Array.isArray(cms.categories)) {
-        const hBar = document.getElementById('home-filter-bar');
-        if (hBar) {
-            hBar.innerHTML = `<button type="button" class="menu-filter-btn active px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="all" aria-pressed="true">Top Picks (${featuredCount})</button>` +
-                cms.categories.map((cat) => `<button type="button" class="menu-filter-btn px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="${escapeHtml(cat.id)}" aria-pressed="false">${escapeHtml(cat.label)}</button>`).join('');
-        }
-
-        const fBar = document.getElementById('full-menu-filter-bar');
-        if (fBar) {
-            fBar.innerHTML = `<button type="button" class="full-menu-filter-btn active px-3.5 sm:px-4 min-h-[36px] sm:min-h-[38px] rounded-full text-[11.5px] sm:text-xs font-mono shrink-0" data-category="all" aria-pressed="true">All (${totalCount})</button>` +
-                cms.categories.map((cat) => {
-                    const count = MENU_ITEMS.filter((m) => m.category === cat.id).length;
-                    return `<button type="button" class="full-menu-filter-btn px-3.5 sm:px-4 min-h-[36px] sm:min-h-[38px] rounded-full text-[11.5px] sm:text-xs font-mono shrink-0" data-category="${escapeHtml(cat.id)}" aria-pressed="false">${escapeHtml(cat.label)} (${count})</button>`;
-                }).join('');
-        }
-    }
+    // 5. Filter bars already synced via syncDynamicMenuCounts(cms)
 
     // 6. Hydrate Reviews grid
     const reviewsGrid = document.getElementById('reviews-grid');
@@ -2698,4 +2725,5 @@ async function hydrateFromCmsApi() {
             `;
         }).join('');
     }
+    return true;
 }

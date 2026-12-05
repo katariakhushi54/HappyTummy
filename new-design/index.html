@@ -84,7 +84,7 @@
             <nav aria-label="Sticky quick navigation" class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#132117]">
                 <a href="#philosophy" class="theme-brand-nav-link transition-colors">Standards</a>
                 <a href="#showcase" class="theme-brand-nav-link transition-colors flex items-center gap-1.5">
-                    <i class="ph-bold ph-fork-knife theme-brand-text" aria-hidden="true"></i> <span id="home-menu-count-sticky">Menu (8)</span>
+                    <i class="ph-bold ph-fork-knife theme-brand-text" aria-hidden="true"></i> <span id="home-menu-count-sticky" data-menu-count-label="menu">Menu</span>
                 </a>
                 <a href="#reviews" class="theme-brand-nav-link transition-colors">Reviews</a>
             </nav>
@@ -209,7 +209,7 @@
                 <a href="#philosophy" class="hidden md:inline-flex items-center min-h-[40px] px-1 theme-brand-nav-link transition-colors duration-150">Standards</a>
                 <a href="#showcase" class="hidden md:flex items-center gap-1.5 text-[#132117] theme-brand-nav-link transition-colors duration-150 min-h-[40px] px-1 group">
                     <i class="ph-bold ph-fork-knife text-base theme-brand-text group-hover:rotate-12 transition-transform duration-150" aria-hidden="true"></i>
-                    <span id="home-menu-count-nav">Menu (8)</span>
+                    <span id="home-menu-count-nav" data-menu-count-label="menu">Menu</span>
                 </a>
                 <a href="#reviews" class="hidden md:inline-flex items-center min-h-[40px] px-1 theme-brand-nav-link transition-colors duration-150">Reviews</a>
                 
@@ -690,7 +690,7 @@
                         <!-- Category Quick Filters (Populated Dynamically From CMS Categories) -->
                         <div id="home-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5" role="group" aria-label="Filter featured dishes by category">
                             <button type="button" class="menu-filter-btn active px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="all" aria-pressed="true">
-                                Top Picks (5)
+                                Top Picks
                             </button>
                             <button type="button" class="menu-filter-btn px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="bowls" aria-pressed="false">
                                 Bowls
@@ -711,7 +711,7 @@
 
                     <!-- Desktop Accordion Menu List (>= 1024px Only) -->
                     <div id="merged-menu-list" class="hidden lg:block space-y-2">
-                        <!-- Dynamically rendered accordion dish rows (max 5) -->
+                        <!-- Dynamically rendered featured dish rows -->
                     </div>
 
                     <!-- Primary Action to Dedicated Full Menu Page -->
@@ -720,7 +720,7 @@
                            id="show-full-menu-btn"
                            class="group w-full min-h-[46px] lg:min-h-[42px] px-6 rounded-full bg-[#B6DD42] hover:bg-[#C5E955] text-[#09381C] font-bold text-xs sm:text-[13px] shadow-[0_8px_22px_-6px_rgba(7,35,19,0.28)] hover:shadow-[0_12px_28px_-6px_rgba(182,221,66,0.45)] border border-[#09381C]/10 active:scale-[0.98] transition-[background-color,box-shadow,transform] duration-150 inline-flex items-center justify-center gap-2.5">
                             <span data-cms="menuCopy.showFullMenuLabel">Show Full Menu</span>
-                            <span id="full-menu-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#09381C]/12 text-[#09381C] tabular-nums">8 Dishes</span>
+                            <span id="full-menu-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#09381C]/12 text-[#09381C] tabular-nums">Full Menu</span>
                             <i class="ph-bold ph-arrow-right text-sm group-hover:translate-x-1 transition-transform duration-150" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -927,7 +927,7 @@
                 <div class="md:col-span-3">
                     <h4 class="font-sans font-bold text-xs uppercase tracking-[0.14em] text-white/90 mb-4">Quick Links &amp; Help</h4>
                     <ul class="text-xs sm:text-sm text-white/80 space-y-2">
-                        <li><a href="menu.html" class="hover:text-white transition-colors duration-150">Full Signature Menu (8 Dishes)</a></li>
+                        <li><a href="menu.html" class="hover:text-white transition-colors duration-150" data-menu-count-label="full-footer">Full Signature Menu</a></li>
                         <li><a href="policies.html#faqs" class="hover:text-white transition-colors duration-150">FAQs &amp; Express Delivery</a></li>
                         <li><a href="policies.html#refunds" class="hover:text-white transition-colors duration-150">Refunds &amp; Cancellations</a></li>
                         <li><a href="policies.html#contact" class="hover:text-white transition-colors duration-150">Contact Kitchen Desk</a></li>
