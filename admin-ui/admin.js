@@ -1,22 +1,11 @@
 (function () {
     'use strict';
 
-    const THEME_OPTIONS = [
-        { value: 'theme-falafel', label: 'Botanical Emerald' },
-        { value: 'theme-mexican', label: 'Smoked Jalapeno Olive' },
-        { value: 'theme-paneer', label: 'Cardamom Turmeric Moss' },
-        { value: 'theme-dhokla', label: 'Coriander Mustard Herb' },
-        { value: 'theme-paratha', label: 'Roasted Methi Olive' },
-        { value: 'theme-chocolate', label: 'Deep Forest Cacao' },
-        { value: 'theme-chilla', label: 'Fresh Curry-Leaf Emerald' },
-        { value: 'theme-ragi', label: 'Mulberry Thyme Spruce' }
-    ];
-
     const state = {
         content: null,
         sanity: { configured: false, projectId: '', dataset: 'production' },
         source: 'local',
-        activeTab: 'kitchen',
+        activeTab: 'dishes',
         dirty: false,
         expandedDishIds: new Set()
     };
@@ -164,112 +153,6 @@
         } catch (err) {
             showToast(err.message, true);
         }
-    }
-
-    function renderKitchenTab() {
-        const c = state.content;
-        const brandCard = makeCard('Brand & Website Identity', 'Controls logo lockup, tagline, copyright & footer copy across all pages.');
-        const g1 = el('div', 'grid-3');
-        g1.append(
-            makeField({ label: 'Brand Name', value: c.site.brandName, onChange: (v) => { c.site.brandName = v; } }),
-            makeField({ label: 'Hero Navbar Subtext', value: c.site.brandSubtext, onChange: (v) => { c.site.brandSubtext = v; } }),
-            makeField({ label: 'Homepage Featured Dish Count', type: 'number', value: c.site.homepageFeaturedLimit, onChange: (v) => { c.site.homepageFeaturedLimit = Math.max(1, Math.round(v)); } })
-        );
-        brandCard.append(
-            g1,
-            makeField({ label: 'Drawer Motto / Tagline', value: c.site.tagline, onChange: (v) => { c.site.tagline = v; } }),
-            makeField({ label: 'Footer Brand Summary', value: c.site.footerDescription, multiline: true, onChange: (v) => { c.site.footerDescription = v; } }),
-            makeField({ label: 'Footer Copyright Line', value: c.site.copyrightText, onChange: (v) => { c.site.copyrightText = v; } })
-        );
-
-        const timingCard = makeCard('Kitchen Operating Hours & Delivery Pricing', 'Live calculations in the shopping cart follow these numbers automatically.');
-        const g2 = el('div', 'grid-2');
-        g2.append(
-            makeField({ label: 'Weekday Schedule Label', value: c.timingsAndDelivery.weekdayLabel, onChange: (v) => { c.timingsAndDelivery.weekdayLabel = v; } }),
-            makeField({ label: 'Weekday Timings', value: c.timingsAndDelivery.weekdayHours, onChange: (v) => { c.timingsAndDelivery.weekdayHours = v; } }),
-            makeField({ label: 'Weekend Schedule Label', value: c.timingsAndDelivery.weekendLabel, onChange: (v) => { c.timingsAndDelivery.weekendLabel = v; } }),
-            makeField({ label: 'Weekend Timings', value: c.timingsAndDelivery.weekendHours, onChange: (v) => { c.timingsAndDelivery.weekendHours = v; } }),
-            makeField({ label: 'Flat Delivery Fee (₹)', type: 'number', value: c.timingsAndDelivery.deliveryFeeAmount, onChange: (v) => { c.timingsAndDelivery.deliveryFeeAmount = Math.max(0, Math.round(v)); } }),
-            makeField({ label: 'Free Delivery Above (₹)', type: 'number', value: c.timingsAndDelivery.freeDeliveryThreshold, onChange: (v) => { c.timingsAndDelivery.freeDeliveryThreshold = Math.max(0, Math.round(v)); } })
-        );
-        timingCard.append(
-            g2,
-            makeField({ label: 'Express Footer Highlight', value: c.timingsAndDelivery.expressBannerText, onChange: (v) => { c.timingsAndDelivery.expressBannerText = v; } }),
-            makeField({ label: 'Short Express Summary (Drawer)', value: c.timingsAndDelivery.expressShortText, onChange: (v) => { c.timingsAndDelivery.expressShortText = v; } })
-        );
-
-        const contactCard = makeCard('Contact Details, Socials & Helpline Banner', 'Shown in footer & Policies Contact section.');
-        const g3 = el('div', 'grid-3');
-        g3.append(
-            makeField({ label: 'Support Email', type: 'email', value: c.contact.supportEmail, onChange: (v) => { c.contact.supportEmail = v; } }),
-            makeField({ label: 'Phone Display Text', value: c.contact.supportPhoneDisplay, onChange: (v) => { c.contact.supportPhoneDisplay = v; } }),
-            makeField({ label: 'Phone Tel Link (+91...)', value: c.contact.supportPhoneHref, onChange: (v) => { c.contact.supportPhoneHref = v; } }),
-            makeField({ label: 'Instagram URL', value: c.contact.instagramUrl, onChange: (v) => { c.contact.instagramUrl = v; } }),
-            makeField({ label: 'Twitter / X URL', value: c.contact.twitterUrl, onChange: (v) => { c.contact.twitterUrl = v; } }),
-            makeField({ label: 'WhatsApp URL', value: c.contact.whatsappUrl, onChange: (v) => { c.contact.whatsappUrl = v; } })
-        );
-        contactCard.append(
-            g3,
-            makeField({ label: 'Contact Section Heading', value: c.contact.contactHeading, onChange: (v) => { c.contact.contactHeading = v; } }),
-            makeField({ label: 'Contact Section Description', value: c.contact.contactBody, multiline: true, onChange: (v) => { c.contact.contactBody = v; } }),
-            makeField({ label: 'Schedule Box Note', value: c.contact.scheduleNote, multiline: true, onChange: (v) => { c.contact.scheduleNote = v; } })
-        );
-
-        panelsEl.append(brandCard, timingCard, contactCard);
-    }
-
-    function renderHeroTab() {
-        const c = state.content;
-        const heroCard = makeCard('Hero Section Copy', 'Controls the above-the-fold headline, pill, highlights, and primary CTA.');
-        const hg1 = el('div', 'grid-2');
-        hg1.append(
-            makeField({ label: 'Top Badge Text', value: c.hero.pillText, onChange: (v) => { c.hero.pillText = v; } }),
-            makeField({ label: 'CTA Button Label', value: c.hero.ctaLabel, onChange: (v) => { c.hero.ctaLabel = v; } }),
-            makeField({ label: 'Headline Line 1', value: c.hero.titleLine1, onChange: (v) => { c.hero.titleLine1 = v; } }),
-            makeField({ label: 'Headline Line 2 (Italic)', value: c.hero.titleLine2, onChange: (v) => { c.hero.titleLine2 = v; } })
-        );
-        const hg2 = el('div', 'grid-3');
-        hg2.append(
-            makeField({ label: 'Highlight 1', value: c.hero.feature1, onChange: (v) => { c.hero.feature1 = v; } }),
-            makeField({ label: 'Highlight 2', value: c.hero.feature2, onChange: (v) => { c.hero.feature2 = v; } }),
-            makeField({ label: 'Highlight 3', value: c.hero.feature3, onChange: (v) => { c.hero.feature3 = v; } })
-        );
-        heroCard.append(hg1, hg2);
-
-        const promiseCard = makeCard('Clean Standards / Promise Timeline', 'Scroll-traced timeline standards on Desktop & Mobile.');
-        const pg = el('div', 'grid-2');
-        pg.append(
-            makeField({ label: 'Section Eyebrow', value: c.promise.eyebrow, onChange: (v) => { c.promise.eyebrow = v; } }),
-            makeField({ label: 'Headline Line 1', value: c.promise.headingLine1, onChange: (v) => { c.promise.headingLine1 = v; } }),
-            makeField({ label: 'Line 2 Lead', value: c.promise.headingLine2Lead, onChange: (v) => { c.promise.headingLine2Lead = v; } }),
-            makeField({ label: 'Line 2 Lime Accent', value: c.promise.headingLine2Accent, onChange: (v) => { c.promise.headingLine2Accent = v; } })
-        );
-        promiseCard.appendChild(pg);
-
-        c.promise.steps.forEach((step, idx) => {
-            const box = el('div', 'item-subcard');
-            box.appendChild(el('div', 'subcard-bar', `Standard ${idx + 1}`));
-            const row = el('div', 'grid-2');
-            row.append(
-                makeField({ label: 'Circle Code', value: step.code, onChange: (v) => { step.code = v; } }),
-                makeField({ label: 'Standard Title', value: step.title, onChange: (v) => { step.title = v; } })
-            );
-            box.append(row, makeField({ label: 'Description', value: step.description, multiline: true, onChange: (v) => { step.description = v; } }));
-            promiseCard.appendChild(box);
-        });
-
-        const menuCopyCard = makeCard('Menu Section Headings', 'Headings used on Homepage showcase & Dedicated Full Menu page.');
-        const mg = el('div', 'grid-3');
-        mg.append(
-            makeField({ label: 'Home Menu Eyebrow', value: c.menuCopy.homeEyebrow, onChange: (v) => { c.menuCopy.homeEyebrow = v; } }),
-            makeField({ label: 'Home Menu Heading', value: c.menuCopy.homeHeading, onChange: (v) => { c.menuCopy.homeHeading = v; } }),
-            makeField({ label: 'Full Menu Button Text', value: c.menuCopy.showFullMenuLabel, onChange: (v) => { c.menuCopy.showFullMenuLabel = v; } }),
-            makeField({ label: 'Full Page Eyebrow', value: c.menuCopy.fullPageEyebrow, onChange: (v) => { c.menuCopy.fullPageEyebrow = v; } }),
-            makeField({ label: 'Full Page Heading', value: c.menuCopy.fullPageHeading, onChange: (v) => { c.menuCopy.fullPageHeading = v; } })
-        );
-        menuCopyCard.append(mg, makeField({ label: 'Full Menu Page Subtitle', value: c.menuCopy.fullPageSubtitle, multiline: true, onChange: (v) => { c.menuCopy.fullPageSubtitle = v; } }));
-
-        panelsEl.append(heroCard, promiseCard, menuCopyCard);
     }
 
     function renderCategoriesTab() {
@@ -476,7 +359,7 @@
             imgRow.append(imgPreview, imgInfo);
             body.appendChild(imgRow);
 
-            const basicGrid = el('div', 'grid-3');
+            const basicGrid = el('div', 'grid-2');
             basicGrid.append(
                 makeField({
                     label: 'Dish Name',
@@ -496,8 +379,6 @@
                         summaryMeta.textContent = `₹${dish.priceNum} · ${dish.proteinGrams}g Protein · ${nextCatLabel}`;
                     }
                 }),
-                makeSelect({ label: 'Theme Palette', value: dish.themeClass, options: THEME_OPTIONS, onChange: (v) => { dish.themeClass = v; } }),
-                makeField({ label: 'Dish Slug ID', value: dish.id, onChange: (v) => { dish.id = v.toLowerCase().replace(/[^a-z0-9-]/g, ''); } }),
                 makeField({ label: 'Subtitle Prefix', value: dish.prefix, onChange: (v) => { dish.prefix = v; } }),
                 makeField({ label: 'Badge Label', value: dish.badge, onChange: (v) => { dish.badge = v; } })
             );
@@ -535,12 +416,6 @@
 
     function renderDocsTab() {
         const d = state.content.docs;
-        const heroCard = makeCard('Policies Page Header', 'Top emerald banner of /new-design/policies.html.');
-        heroCard.append(
-            makeField({ label: 'Page Eyebrow', value: d.pageEyebrow, onChange: (v) => { d.pageEyebrow = v; } }),
-            makeField({ label: 'Page Title', value: d.pageHeading, onChange: (v) => { d.pageHeading = v; } }),
-            makeField({ label: 'Page Subtitle', value: d.pageSubtitle, multiline: true, onChange: (v) => { d.pageSubtitle = v; } })
-        );
 
         const addFaqBtn = el('button', 'btn-outline', '+ Add FAQ');
         addFaqBtn.type = 'button';
@@ -550,10 +425,6 @@
             renderActivePanel();
         });
         const faqCard = makeCard('FAQs Accordion Items', 'Customer questions & kitchen answers.', addFaqBtn);
-        faqCard.append(
-            makeField({ label: 'FAQs Eyebrow', value: d.faqsEyebrow, onChange: (v) => { d.faqsEyebrow = v; } }),
-            makeField({ label: 'FAQs Section Title', value: d.faqsHeading, onChange: (v) => { d.faqsHeading = v; } })
-        );
         d.faqs.forEach((faq, idx) => {
             const box = el('div', 'item-subcard');
             const bar = el('div', 'subcard-bar');
@@ -584,10 +455,6 @@
             renderActivePanel();
         });
         const refundCard = makeCard('Refunds & Cancellations Policy', 'Editable refund rules and timelines.', addRefundBtn);
-        refundCard.append(
-            makeField({ label: 'Refunds Eyebrow', value: d.refundsEyebrow, onChange: (v) => { d.refundsEyebrow = v; } }),
-            makeField({ label: 'Refunds Title', value: d.refundsHeading, onChange: (v) => { d.refundsHeading = v; } })
-        );
         d.refundsCards.forEach((rc, idx) => {
             const box = el('div', 'item-subcard');
             const bar = el('div', 'subcard-bar');
@@ -610,9 +477,8 @@
             refundCard.appendChild(box);
         });
 
-        const legalCard = makeCard('Terms of Service, Allergens & Privacy Policy', 'Complete legal clauses rendered cleanly on /new-design/policies.html.');
+        const legalCard = makeCard('Terms of Service, Allergens & Privacy Policy', 'Policy clauses displayed on your documentation page.');
         legalCard.append(
-            makeField({ label: 'Terms Title', value: d.termsHeading, onChange: (v) => { d.termsHeading = v; } }),
             makeField({ label: 'Pricing & Fulfillment Clause', value: d.termsPricingText, multiline: true, onChange: (v) => { d.termsPricingText = v; } }),
             makeField({ label: 'Allergen Box Title', value: d.allergenHeading, onChange: (v) => { d.allergenHeading = v; } }),
             makeField({ label: 'Allergen & Macro Notice', value: d.allergenText, multiline: true, onChange: (v) => { d.allergenText = v; } }),
@@ -622,7 +488,7 @@
             makeField({ label: 'Privacy Policy — Your Control', value: d.privacyRightsText, multiline: true, onChange: (v) => { d.privacyRightsText = v; } })
         );
 
-        panelsEl.append(heroCard, faqCard, refundCard, legalCard);
+        panelsEl.append(faqCard, refundCard, legalCard);
     }
 
     function renderReviewsTab() {
@@ -635,13 +501,7 @@
             renderActivePanel();
         });
 
-        const card = makeCard('Customer Reviews Section', 'Displayed on homepage above the footer.', addBtn);
-        const topGrid = el('div', 'grid-2');
-        topGrid.append(
-            makeField({ label: 'Badge Text', value: r.badge, onChange: (v) => { r.badge = v; } }),
-            makeField({ label: 'Section Heading', value: r.heading, onChange: (v) => { r.heading = v; } })
-        );
-        card.append(topGrid, makeField({ label: 'Section Subheading', value: r.subheading, onChange: (v) => { r.subheading = v; } }));
+        const card = makeCard(`Customer Reviews (${r.items.length})`, 'Add, edit, or remove customer testimonial cards.', addBtn);
 
         r.items.forEach((rev, idx) => {
             const box = el('div', 'item-subcard');
@@ -670,52 +530,17 @@
         panelsEl.appendChild(card);
     }
 
-    function renderSanityTab() {
-        const card = makeCard('Sanity Content Lake Connection & Backup', 'Live cloud sync runs strictly on the server — tokens are never exposed to browsers.');
-        const statusMsg = state.sanity.configured
-            ? `Connected cleanly to Sanity Project "${state.sanity.projectId}" (Dataset: ${state.sanity.dataset}). Every Save & Publish pushes directly to Sanity AND backs up locally.`
-            : 'Running cleanly in Local Snapshot mode (cms-data/site-content.json). Add your Sanity keys inside server-only .env.local to sync every save & uploaded image straight to Sanity CDN.';
-
-        card.appendChild(el('p', 'cms-card-sub', statusMsg));
-
-        const envGuide = el('pre', 'mono-box');
-        envGuide.textContent = [
-            '# Server-side .env.local (never exposed publicly)',
-            'SANITY_PROJECT_ID="your-sanity-project-id"',
-            'SANITY_DATASET="production"',
-            'SANITY_API_WRITE_TOKEN="sk_your_editor_token"'
-        ].join('\n');
-        card.appendChild(envGuide);
-
-        const dlBtn = el('button', 'btn-outline', 'Download Full CMS JSON Backup');
-        dlBtn.type = 'button';
-        dlBtn.addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(state.content, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `happy-tummy-cms-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-        });
-        card.appendChild(dlBtn);
-        panelsEl.appendChild(card);
-    }
-
     function renderActivePanel() {
         if (!state.content) return;
         panelsEl.innerHTML = '';
         navTabs.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.tab === state.activeTab));
 
         switch (state.activeTab) {
-            case 'kitchen': renderKitchenTab(); break;
-            case 'hero': renderHeroTab(); break;
-            case 'categories': renderCategoriesTab(); break;
             case 'dishes': renderDishesTab(); break;
+            case 'categories': renderCategoriesTab(); break;
             case 'docs': renderDocsTab(); break;
             case 'reviews': renderReviewsTab(); break;
-            case 'sanity': renderSanityTab(); break;
-            default: renderKitchenTab();
+            default: renderDishesTab();
         }
     }
 
