@@ -67,23 +67,53 @@
 
             <div class="topbar-actions">
                 <a href="/new-design/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live Site ↗</a>
-                <button id="save-publish-btn" type="button" class="btn-lime">Save &amp; Publish</button>
+                <button id="save-publish-btn" type="button" class="btn-lime desktop-only-save">Save &amp; Publish</button>
                 <button id="logout-btn" type="button" class="btn-ghost">Log Out</button>
             </div>
         </header>
 
         <div class="studio-layout">
             <nav class="studio-sidebar" aria-label="CMS Sections">
-                <button type="button" class="nav-tab is-active" data-tab="kitchen">Kitchen, Timings &amp; Contact</button>
-                <button type="button" class="nav-tab" data-tab="hero">Hero &amp; Clean Standards</button>
-                <button type="button" class="nav-tab" data-tab="categories">Menu Categories</button>
-                <button type="button" class="nav-tab" data-tab="dishes">Dishes, Images &amp; Nutrition</button>
-                <button type="button" class="nav-tab" data-tab="docs">FAQs &amp; Legal Docs</button>
-                <button type="button" class="nav-tab" data-tab="reviews">Customer Reviews</button>
-                <button type="button" class="nav-tab" data-tab="sanity">Sanity Backend &amp; Export</button>
+                <button type="button" class="nav-tab is-active" data-tab="kitchen">
+                    <span class="tab-desk">Kitchen, Timings &amp; Contact</span>
+                    <span class="tab-mob">Kitchen &amp; Hours</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="hero">
+                    <span class="tab-desk">Hero &amp; Clean Standards</span>
+                    <span class="tab-mob">Hero &amp; Copy</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="dishes">
+                    <span class="tab-desk">Dishes, Images &amp; Nutrition</span>
+                    <span class="tab-mob">Dishes &amp; Photos</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="categories">
+                    <span class="tab-desk">Menu Categories</span>
+                    <span class="tab-mob">Categories</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="docs">
+                    <span class="tab-desk">FAQs &amp; Legal Docs</span>
+                    <span class="tab-mob">FAQs &amp; Policies</span>
+                </button>
+                <button type="button" class="nav-tab" data-tab="reviews">
+                    <span class="tab-desk">Customer Reviews</span>
+                    <span class="tab-mob">Reviews</span>
+                </button>
+                <button type="button" class="nav-tab nav-tab-span" data-tab="sanity">
+                    <span class="tab-desk">Sanity Backend &amp; Export</span>
+                    <span class="tab-mob">Sanity Sync &amp; JSON Backup</span>
+                </button>
             </nav>
 
             <section id="studio-panels" class="studio-content" aria-live="polite"></section>
+        </div>
+
+        <!-- Mobile Sticky Bottom Publish Bar -->
+        <div class="mobile-publish-bar" aria-live="polite">
+            <div class="mobile-publish-meta">
+                <span class="mobile-publish-label">Status</span>
+                <strong id="mobile-sync-text" class="mobile-sync-text">Loaded</strong>
+            </div>
+            <button id="mobile-save-publish-btn" type="button" class="btn-lime mobile-publish-btn">Save &amp; Publish</button>
         </div>
     </div>
 

@@ -17,7 +17,8 @@
         sanity: { configured: false, projectId: '', dataset: 'production' },
         source: 'local',
         activeTab: 'kitchen',
-        dirty: false
+        dirty: false,
+        expandedDishIds: new Set()
     };
 
     const loginView = document.getElementById('login-view');
@@ -28,7 +29,9 @@
     const loginError = document.getElementById('login-error');
     const loginSubmitBtn = document.getElementById('login-submit-btn');
     const syncPill = document.getElementById('sync-status-pill');
+    const mobileSyncText = document.getElementById('mobile-sync-text');
     const saveBtn = document.getElementById('save-publish-btn');
+    const mobileSaveBtn = document.getElementById('mobile-save-publish-btn');
     const logoutBtn = document.getElementById('logout-btn');
     const panelsEl = document.getElementById('studio-panels');
     const toastEl = document.getElementById('admin-toast');
@@ -44,15 +47,19 @@
     }
 
     function markDirty() {
-        state.dirty = true;
-        syncPill.textContent = 'Unsaved edits';
-        syncPill.classList.add('is-dirty');
+        updateSyncStatus('Unsaved edits', true);
     }
 
     function updateSyncStatus(label, isDirty = false) {
         state.dirty = isDirty;
-        syncPill.textContent = label;
-        syncPill.classList.toggle('is-dirty', isDirty);
+        if (syncPill) {
+            syncPill.textContent = label;
+            syncPill.classList.toggle('is-dirty', isDirty);
+        }
+        if (mobileSyncText) {
+            mobileSyncText.textContent = label;
+            mobileSyncText.classList.toggle('is-dirty', isDirty);
+        }
     }
 
     async function apiFetch(url, options = {}) {
@@ -313,8 +320,9 @@
         addBtn.type = 'button';
         addBtn.addEventListener('click', () => {
             const defaultCat = c.categories[0]?.id || 'bowls';
+            const newId = `dish-${Date.now().toString().slice(-5)}`;
             c.dishes.push({
-                id: `dish-${Date.now().toString().slice(-5)}`,
+                id: newId,
                 name: 'New Signature Bowl',
                 category: defaultCat,
                 featured: false,
@@ -332,24 +340,56 @@
                 bowlImage: 'assets/menu/falafel_salad.png',
                 thumbImage: 'assets/menu/thumb_falafel_salad.png'
             });
+            state.expandedDishIds.add(newId);
             markDirty();
             renderActivePanel();
         });
 
         const card = makeCard(
             `All Menu Dishes (${c.dishes.length})`,
-            'Edit titles, prices, nutritional macros, descriptions, categories, homepage placement, and upload new dish photos.',
+            'Tap any dish row to edit price, macros, photos, category & description.',
             addBtn
         );
 
         const catOptions = c.categories.map((cat) => ({ value: cat.id, label: cat.label }));
 
         c.dishes.forEach((dish, idx) => {
-            const wrap = el('article', 'dish-editor');
-            const head = el('div', 'dish-header');
-            head.appendChild(el('strong', '', `${idx + 1}. ${dish.name}`));
+            const isOpen = state.expandedDishIds.has(dish.id);
+            const wrap = el('article', `dish-editor${isOpen ? ' is-open' : ''}`);
 
-            const ctrlRow = el('div', 'topbar-actions');
+            const summaryBtn = el('button', 'dish-summary-btn');
+            summaryBtn.type = 'button';
+            summaryBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+            const summaryLeft = el('div', 'dish-summary-left');
+            const summaryThumb = el('img', 'dish-summary-thumb');
+            summaryThumb.src = resolvePreviewUrl(dish.bowlImage);
+            summaryThumb.alt = '';
+
+            const summaryText = el('div', 'dish-summary-text');
+            const summaryTitle = el('span', 'dish-summary-title', `${idx + 1}. ${dish.name}`);
+            const catLabel = c.categories.find((cat) => cat.id === dish.category)?.label || dish.category;
+            const summaryMeta = el('span', 'dish-summary-meta', `₹${dish.priceNum} · ${dish.proteinGrams}g Protein · ${catLabel}`);
+            summaryText.append(summaryTitle, summaryMeta);
+            summaryLeft.append(summaryThumb, summaryText);
+
+            const summaryRight = el('div', 'dish-summary-right');
+            const featBadge = dish.featured ? el('span', 'dish-feat-pill', 'Featured') : null;
+            if (featBadge) summaryRight.appendChild(featBadge);
+            summaryRight.appendChild(el('span', 'dish-chevron', '▾'));
+
+            summaryBtn.append(summaryLeft, summaryRight);
+            summaryBtn.addEventListener('click', () => {
+                const nowOpen = wrap.classList.toggle('is-open');
+                summaryBtn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+                if (nowOpen) state.expandedDishIds.add(dish.id);
+                else state.expandedDishIds.delete(dish.id);
+            });
+            wrap.appendChild(summaryBtn);
+
+            const body = el('div', 'dish-body');
+
+            const toolbar = el('div', 'dish-toolbar');
             const featLbl = el('label', 'checkbox-row');
             const featCb = document.createElement('input');
             featCb.type = 'checkbox';
@@ -357,43 +397,46 @@
             featCb.addEventListener('change', () => {
                 dish.featured = featCb.checked;
                 markDirty();
+                renderActivePanel();
             });
             featLbl.append(featCb, document.createTextNode('Featured on Homepage'));
-            ctrlRow.appendChild(featLbl);
 
+            const orderCtrl = el('div', 'dish-order-actions');
             if (idx > 0) {
                 const upBtn = el('button', 'btn-outline', '↑');
                 upBtn.type = 'button';
+                upBtn.setAttribute('aria-label', `Move ${dish.name} up`);
                 upBtn.addEventListener('click', () => {
                     [c.dishes[idx - 1], c.dishes[idx]] = [c.dishes[idx], c.dishes[idx - 1]];
                     markDirty();
                     renderActivePanel();
                 });
-                ctrlRow.appendChild(upBtn);
+                orderCtrl.appendChild(upBtn);
             }
             if (idx < c.dishes.length - 1) {
                 const dnBtn = el('button', 'btn-outline', '↓');
                 dnBtn.type = 'button';
+                dnBtn.setAttribute('aria-label', `Move ${dish.name} down`);
                 dnBtn.addEventListener('click', () => {
                     [c.dishes[idx + 1], c.dishes[idx]] = [c.dishes[idx], c.dishes[idx + 1]];
                     markDirty();
                     renderActivePanel();
                 });
-                ctrlRow.appendChild(dnBtn);
+                orderCtrl.appendChild(dnBtn);
             }
             if (c.dishes.length > 1) {
                 const delBtn = el('button', 'btn-danger', 'Delete');
                 delBtn.type = 'button';
                 delBtn.addEventListener('click', () => {
+                    state.expandedDishIds.delete(dish.id);
                     c.dishes.splice(idx, 1);
                     markDirty();
                     renderActivePanel();
                 });
-                ctrlRow.appendChild(delBtn);
+                orderCtrl.appendChild(delBtn);
             }
-
-            head.appendChild(ctrlRow);
-            wrap.appendChild(head);
+            toolbar.append(featLbl, orderCtrl);
+            body.appendChild(toolbar);
 
             // Dish Image Upload Row
             const imgRow = el('div', 'dish-img-row');
@@ -401,14 +444,15 @@
             imgPreview.src = resolvePreviewUrl(dish.bowlImage);
             imgPreview.alt = dish.name;
 
-            const imgInfo = el('div', 'flex-1');
-            imgInfo.style.flex = '1';
+            const imgInfo = el('div', 'dish-img-fields');
             imgInfo.appendChild(makeField({
                 label: 'Main Bowl Image Path or Uploaded URL',
                 value: dish.bowlImage,
                 onChange: (v) => {
                     dish.bowlImage = v;
-                    imgPreview.src = resolvePreviewUrl(v);
+                    const resolved = resolvePreviewUrl(v);
+                    imgPreview.src = resolved;
+                    summaryThumb.src = resolved;
                 }
             }));
             const fileInput = document.createElement('input');
@@ -425,29 +469,49 @@
                     });
                 }
             });
-            const uploadBtn = el('button', 'btn-outline', 'Upload New Dish Photo (PNG / JPG / WebP)');
+            const uploadBtn = el('button', 'btn-outline', 'Upload New Photo (PNG/JPG/WebP)');
             uploadBtn.type = 'button';
             uploadBtn.addEventListener('click', () => fileInput.click());
             imgInfo.append(uploadBtn, fileInput);
             imgRow.append(imgPreview, imgInfo);
-            wrap.appendChild(imgRow);
+            body.appendChild(imgRow);
 
             const basicGrid = el('div', 'grid-3');
             basicGrid.append(
-                makeField({ label: 'Dish Name', value: dish.name, onChange: (v) => { dish.name = v; } }),
-                makeSelect({ label: 'Category', value: dish.category, options: catOptions, onChange: (v) => { dish.category = v; } }),
+                makeField({
+                    label: 'Dish Name',
+                    value: dish.name,
+                    onChange: (v) => {
+                        dish.name = v;
+                        summaryTitle.textContent = `${idx + 1}. ${v}`;
+                    }
+                }),
+                makeSelect({
+                    label: 'Category',
+                    value: dish.category,
+                    options: catOptions,
+                    onChange: (v) => {
+                        dish.category = v;
+                        const nextCatLabel = c.categories.find((cat) => cat.id === v)?.label || v;
+                        summaryMeta.textContent = `₹${dish.priceNum} · ${dish.proteinGrams}g Protein · ${nextCatLabel}`;
+                    }
+                }),
                 makeSelect({ label: 'Theme Palette', value: dish.themeClass, options: THEME_OPTIONS, onChange: (v) => { dish.themeClass = v; } }),
                 makeField({ label: 'Dish Slug ID', value: dish.id, onChange: (v) => { dish.id = v.toLowerCase().replace(/[^a-z0-9-]/g, ''); } }),
                 makeField({ label: 'Subtitle Prefix', value: dish.prefix, onChange: (v) => { dish.prefix = v; } }),
                 makeField({ label: 'Badge Label', value: dish.badge, onChange: (v) => { dish.badge = v; } })
             );
-            wrap.appendChild(basicGrid);
+            body.appendChild(basicGrid);
 
-            const macroGrid = el('div', 'grid-4');
+            const macroGrid = el('div', 'grid-macro');
+            const refreshMeta = () => {
+                const curCatLabel = c.categories.find((cat) => cat.id === dish.category)?.label || dish.category;
+                summaryMeta.textContent = `₹${dish.priceNum} · ${dish.proteinGrams}g Protein · ${curCatLabel}`;
+            };
             macroGrid.append(
-                makeField({ label: 'Price (₹)', type: 'number', value: dish.priceNum, onChange: (v) => { dish.priceNum = Math.max(1, Math.round(v)); } }),
+                makeField({ label: 'Price (₹)', type: 'number', value: dish.priceNum, onChange: (v) => { dish.priceNum = Math.max(1, Math.round(v)); refreshMeta(); } }),
                 makeField({ label: 'Calories (kcal)', type: 'number', value: dish.caloriesNum, onChange: (v) => { dish.caloriesNum = Math.max(0, Math.round(v)); } }),
-                makeField({ label: 'Protein (g)', type: 'number', value: dish.proteinGrams, onChange: (v) => { dish.proteinGrams = Math.max(0, v); } }),
+                makeField({ label: 'Protein (g)', type: 'number', value: dish.proteinGrams, onChange: (v) => { dish.proteinGrams = Math.max(0, v); refreshMeta(); } }),
                 makeField({ label: 'Fats (g)', type: 'number', value: dish.fatsGrams, onChange: (v) => { dish.fatsGrams = Math.max(0, v); } })
             );
             const extraGrid = el('div', 'grid-2');
@@ -455,13 +519,14 @@
                 makeField({ label: 'Fiber (g)', type: 'number', value: dish.fiberGrams, onChange: (v) => { dish.fiberGrams = Math.max(0, v); } }),
                 makeField({ label: 'Highlight Tag Line', value: dish.tag, onChange: (v) => { dish.tag = v; } })
             );
-            wrap.append(macroGrid, extraGrid);
+            body.append(macroGrid, extraGrid);
 
-            wrap.append(
+            body.append(
                 makeField({ label: 'Short Card Summary', value: dish.shortDesc, onChange: (v) => { dish.shortDesc = v; } }),
                 makeField({ label: 'Full Description', value: dish.desc, multiline: true, onChange: (v) => { dish.desc = v; } })
             );
 
+            wrap.appendChild(body);
             card.appendChild(wrap);
         });
 
@@ -677,11 +742,14 @@
             });
         });
 
-        saveBtn.addEventListener('click', async () => {
+        async function handlePublish() {
             if (!state.content) return;
+            const publishButtons = [saveBtn, mobileSaveBtn].filter(Boolean);
             try {
-                saveBtn.disabled = true;
-                saveBtn.textContent = 'Publishing...';
+                publishButtons.forEach((btn) => {
+                    btn.disabled = true;
+                    btn.textContent = 'Publishing...';
+                });
                 const res = await apiFetch('/api/admin/content', {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
@@ -693,10 +761,15 @@
             } catch (err) {
                 showToast(err.message, true);
             } finally {
-                saveBtn.disabled = false;
-                saveBtn.textContent = 'Save & Publish';
+                publishButtons.forEach((btn) => {
+                    btn.disabled = false;
+                    btn.textContent = 'Save & Publish';
+                });
             }
-        });
+        }
+
+        if (saveBtn) saveBtn.addEventListener('click', handlePublish);
+        if (mobileSaveBtn) mobileSaveBtn.addEventListener('click', handlePublish);
 
         logoutBtn.addEventListener('click', async () => {
             await apiFetch('/api/admin/logout', { method: 'POST' }).catch(() => {});
