@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#0a0a0a]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Crave Wala Bite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cabinet Grotesk', 'sans-serif'],
+                        body: ['Satoshi', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#111111',
+                        surface: '#151515',
+                        bordercolor: '#262626',
+                        accent: '#FFB800',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            overflow-x: hidden;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 45%, rgba(10, 10, 10, 0.2) 100%), url('hero-bg.webp');
+            background-size: cover;
+            background-position: center 30%;
+        }
+
+        .hero-fade-bottom {
+            background: linear-gradient(to bottom, transparent 60%, #0a0a0a 100%);
+        }
+
+        /* 12 Principles & Joy-Delight Physics */
+        .btn-joy {
+            transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+        }
+        .btn-joy:hover {
+            transform: scale(1.04) translateY(-1px);
+        }
+        .btn-joy:active {
+            transform: scale(0.96);
+            transition: transform 100ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-hover {
+            transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 400ms ease, border-color 300ms ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(0,0,0,0.5);
+            border-color: #404040;
+        }
+        
+        .img-hover {
+            transition: transform 700ms ease;
+        }
+        .card-hover:hover .img-hover {
+            transform: scale(1.05);
+        }
+
+        .filter-pill {
+            transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .filter-pill:hover {
+            transform: scale(1.05);
+            background-color: #222;
+        }
+        .filter-pill.active {
+            background-color: #ffffff;
+            color: #0a0a0a;
+            border-color: #ffffff;
+        }
+        .filter-pill.active:hover {
+            background-color: #e5e5e5;
+        }
+    </style>
+
+    <!-- Local SEO & Business Meta -->
+    <meta name="description" content="Crave Wala Bite - A cozy cafe and restaurant near Galaxy Diamond Plaza, Greater Noida West. Burgers, pizzas, pastas, and good vibes.">
+    <meta property="og:title" content="Crave Wala Bite | EVERY CRAVE HITS DIFFERENT">
+    <meta property="og:description" content="Drop by for a quick bite, a study break, or a long chat with friends. Near Galaxy Diamond Plaza.">
+    <meta property="og:type" content="restaurant.menu">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Crave Wala Bite",
+      "image": "https://example.com/our-story.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Near Galaxy Diamond Plaza",
+        "addressLocality": "Greater Noida West",
+        "addressRegion": "UP",
+        "addressCountry": "IN"
+      },
+      "servesCuisine": ["Burgers", "Pizza", "Pasta", "Cafe"],
+      "priceRange": "₹"
+    }
+    </script>
+
+
+    <!-- Google tag (gtag.js) Placeholder -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+</head>
+<body class="font-body antialiased">
+
+    <!-- HERO SECTION -->
+    <section class="relative w-full min-h-[55vh] flex flex-col hero-bg border-b border-bordercolor">
+        <!-- Bottom Fade -->
+        <div class="absolute inset-0 hero-fade-bottom pointer-events-none z-0"></div>
+        
+        <!-- Navbar -->
+        <nav class="absolute md:fixed top-0 left-0 w-full px-6 md:px-12 py-4 flex justify-between items-center z-[100] pointer-events-auto nav-reveal bg-transparent md:bg-[#0a0a0a]/80 md:backdrop-blur-xl border-b border-transparent md:border-white/5 transition-all">
+            <!-- Logo -->
+            <a href="index.html" class="flex flex-col group cursor-pointer">
+                <div class="flex items-center gap-1">
+                    <span class="font-sans font-bold text-2xl tracking-tight">Crave Wala Bite</span>
+                    <i class="ph-fill ph-sparkle text-[12px] mb-3 text-white group-hover:text-yellow-400 transition-colors duration-500"></i>
+                </div>
+                <span class="text-[9px] tracking-[0.25em] text-gray-400 font-bold uppercase mt-0.5">EVERY CRAVE HITS DIFFERENT</span>
+            </a>
+
+            <!-- Links -->
+            <div class="hidden md:flex items-center gap-10">
+                <div class="relative group cursor-pointer">
+                    <a href="index.html" class="font-sans font-medium text-[16px] text-gray-300 group-hover:text-white transition-colors">Home</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <a href="menu.html" class="font-sans font-bold text-[16px] text-white">Menu</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-100 transition-transform duration-300"></div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <a href="about.html" class="font-sans font-medium text-[16px] text-gray-300 group-hover:text-white transition-colors">About</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <a href="visit.html" class="font-sans font-medium text-[16px] text-gray-300 group-hover:text-white transition-colors">Visit</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <a href="#" class="btn-order bg-white text-primary px-3 py-2 md:px-6 md:py-2.5 rounded font-sans font-bold text-[11px] md:text-sm flex items-center gap-1 md:gap-2 whitespace-nowrap shrink-0 btn-joy shadow-[0_4px_14px_0_rgba(255,255,255,0.2)]">
+                <i class="ph ph-shopping-bag text-lg"></i>
+                <span class="md:hidden">Order</span><span class="hidden md:inline">Order Now</span>
+            </a>
+        </nav>
+
+        <!-- Hero Content -->
+        <div class="flex-1 flex flex-col justify-center relative z-50 pointer-events-auto px-6 md:px-12 w-full z-10 pt-36 md:pt-32 pb-12">
+            <div class="max-w-2xl hero-content">
+                <span class="text-[11px] font-bold tracking-[0.3em] text-gray-400 mb-4 uppercase block tag-reveal">Our Menu</span>
+                
+                <h1 class="font-sans font-bold text-[clamp(3.5rem,5.5vw,5.5rem)] leading-[1.05] tracking-tight mb-4 title-reveal max-w-[800px]">
+                    Something for Every Craving
+                </h1>
+                
+                <p class="text-gray-300 text-[17px] leading-relaxed max-w-lg p-reveal font-medium">
+                    Burgers, pizzas, pastas, snacks, beverages and more — all at Crave Wala Bite.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="sticky top-0 z-40 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-bordercolor py-5 px-6 md:px-12 filter-reveal">
+        <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <!-- Pills -->
+            <div class="flex items-center gap-3 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 hide-scrollbar" style="-ms-overflow-style: none; scrollbar-width: none;">
+                <button class="filter-pill active px-6 py-2 rounded-lg font-body font-bold text-sm border border-transparent whitespace-nowrap">All</button>
+                <button class="filter-pill px-5 py-2 rounded-lg font-body font-medium text-sm text-gray-300 border border-bordercolor whitespace-nowrap">Burgers</button>
+                <button class="filter-pill px-5 py-2 rounded-lg font-body font-medium text-sm text-gray-300 border border-bordercolor whitespace-nowrap">Pasta & Noodles</button>
+                <button class="filter-pill px-5 py-2 rounded-lg font-body font-medium text-sm text-gray-300 border border-bordercolor whitespace-nowrap">Snacks</button>
+                <button class="filter-pill px-5 py-2 rounded-lg font-body font-medium text-sm text-gray-300 border border-bordercolor whitespace-nowrap">Pizzas</button>
+                <button class="filter-pill px-5 py-2 rounded-lg font-body font-medium text-sm text-gray-300 border border-bordercolor whitespace-nowrap">Beverages</button>
+            </div>
+
+            <!-- Search -->
+            <div class="relative w-full md:w-72 btn-joy">
+                <i class="ph ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                <input type="text" placeholder="Search your craving..." class="w-full bg-surface border border-bordercolor rounded-lg py-2.5 pl-11 pr-4 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 focus:bg-[#1a1a1a] transition-colors">
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN MENU CONTENT -->
+    <main id="menu-container" class="w-full px-6 md:px-12 py-16 max-w-[1400px] mx-auto flex flex-col gap-20">
+        <!-- Rendered by JS -->
+    </main>
+
+    <!-- FOOTER -->
+        <!-- FOOTER -->
+    <footer class="bg-[#050505] text-white pt-16 pb-12 px-6 md:px-12 border-t border-[#222]">
+        <div class="max-w-[1400px] mx-auto">
+            <!-- Top Row -->
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end gap-10 mb-16 text-center md:text-left">
+                
+                <!-- Logo & Brand -->
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-sans font-bold text-3xl tracking-tight">Crave Wala Bite</span>
+                    </div>
+                    <span class="text-[10px] tracking-[0.25em] text-gray-500 font-bold uppercase mt-1">EVERY CRAVE HITS DIFFERENT</span>
+                </div>
+
+                <!-- Action Links -->
+                <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full md:w-auto">
+                    <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10">
+                        <a href="#" class="btn-directions flex items-center gap-2 font-sans font-bold text-[13px] md:text-[14px] text-gray-400 hover:text-white transition-colors cursor-pointer uppercase tracking-wider">
+                            <i class="ph ph-map-pin text-lg"></i> Directions
+                        </a>
+                        <a href="tel:+919266347430" class="flex items-center gap-2 font-sans font-bold text-[13px] md:text-[14px] text-gray-400 hover:text-white transition-colors cursor-pointer uppercase tracking-wider">
+                            <i class="ph ph-phone text-lg"></i> Call Us
+                        </a>
+                        <a href="mailto:cravewalabite@gmail.com" class="flex items-center gap-2 font-sans font-bold text-[13px] md:text-[14px] text-gray-400 hover:text-white transition-colors cursor-pointer uppercase tracking-wider">
+                            <i class="ph ph-envelope text-lg"></i> Email Us
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 md:gap-6 md:ml-4 md:pl-8 md:border-l border-[#333] pt-6 md:pt-0 w-full md:w-auto justify-center md:justify-start border-t md:border-t-0 mt-2 md:mt-0">
+                        <a href="#" class="link-instagram text-gray-400 hover:text-white btn-joy p-2 hover:bg-[#1a1a1a] rounded-full cursor-pointer"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="link-whatsapp text-gray-400 hover:text-white btn-joy p-2 hover:bg-[#1a1a1a] rounded-full cursor-pointer"><i class="ph ph-whatsapp-logo text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-[#1a1a1a] text-[13px] font-medium text-gray-500 text-center md:text-left">
+                <p>&copy; 2024 Crave Wala Bite. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-gray-400 justify-center">
+                    <i class="ph-fill ph-map-pin text-sm text-gray-500"></i>
+                    <span>Galaxy Diamond Plaza, Greater Noida West</span>
+                </div>
+                <a href="legal.html" class="hover:text-white transition-colors">Privacy & Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Data & Business Logic -->
+    <script src="business.js?v=1789236355"></script>
+    <script src="menuData.js?v=1789236355"></script>
+
+    <!-- Rendering & GSAP Logic -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero & Filter Entrance
+        const tl = gsap.timeline();
+        tl.from('.nav-reveal', { y: -20, opacity: 0, duration: 1, ease: 'power3.out' })
+          .from('.tag-reveal', { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out' }, "-=0.6")
+          .from('.title-reveal', { y: 30, opacity: 0, duration: 1, ease: 'power4.out' }, "-=0.6")
+          .from('.p-reveal', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.6")
+          .from('.filter-reveal', { y: -20, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.4");
+
+        // 2. Dynamic Rendering
+        const container = document.getElementById('menu-container');
+        
+        let html = '';
+        MenuData.forEach(section => {
+            let itemsHtml = '';
+            
+            if (section.layout === 'large') {
+                // Large 3-column cards
+                itemsHtml = `<div class="grid grid-cols-1 md:grid-cols-3 gap-6">`;
+                section.items.forEach(item => {
+                    itemsHtml += `
+                        <div class="card-hover bg-surface border border-bordercolor rounded-xl overflow-hidden cursor-pointer flex flex-col">
+                            <div class="h-56 overflow-hidden">
+                                <img src="${item.image}" class="w-full h-full object-cover img-hover ${item.grayscale}" alt="${item.name}" loading="lazy" decoding="async">
+                            </div>
+                            <div class="p-4 flex justify-between items-center bg-surface">
+                                <h3 class="font-sans font-bold text-lg">${item.name}</h3>
+                                <span class="font-body font-bold text-base text-gray-100">₹${item.price}</span>
+                            </div>
+                        </div>`;
+                });
+                itemsHtml += `</div>`;
+            } else {
+                // Dense 2-column bento grids for snacks/beverages
+                itemsHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+                section.items.forEach(item => {
+                    itemsHtml += `
+                        <div class="card-hover bg-surface border border-bordercolor rounded-xl overflow-hidden cursor-pointer flex items-center p-3 gap-4">
+                            <div class="w-20 h-20 rounded-lg overflow-hidden shrink-0">
+                                <img src="${item.image}" class="w-full h-full object-cover img-hover ${item.grayscale}" alt="${item.name}" loading="lazy" decoding="async">
+                            </div>
+                            <div class="flex-1 flex justify-between items-center pr-2">
+                                <h3 class="font-sans font-bold text-[15px] leading-tight mb-1">${item.name}</h3>
+                                <span class="font-body font-bold text-[15px] text-gray-300">₹${item.price}</span>
+                            </div>
+                        </div>`;
+                });
+                itemsHtml += `</div>`;
+            }
+
+            const slug = section.category.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
+            html += `
+                <section id="${slug}" class="menu-section scroll-mt-[120px]" data-category="${section.category}">
+                    <div class="flex justify-between items-end mb-6 menu-header">
+                        <div>
+                            <h2 class="font-sans font-bold text-[32px] tracking-tight">${section.category}</h2>
+                            <p class="text-gray-400 text-sm font-medium mt-1">${section.subtitle}</p>
+                        </div>
+                        <a href="#" class="btn-order text-gray-300 hover:text-white text-sm font-bold flex items-center gap-1 group btn-joy">
+                            Order <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                    ${itemsHtml}
+                </section>
+            `;
+        });
+        container.innerHTML = html;
+
+        // Apply business.js logic to newly rendered order buttons
+        const whatsappUrl = `https://wa.me/${BusinessConfig.phone.replace('+', '')}?text=${encodeURIComponent(BusinessConfig.whatsappText)}`;
+        document.querySelectorAll('.btn-order').forEach(btn => {
+            btn.onclick = () => window.open(whatsappUrl, '_blank');
+        });
+
+        // 3. Scroll Trigger Reveal for newly rendered sections
+        gsap.utils.toArray('.menu-section').forEach(section => {
+            const cards = section.querySelectorAll('.card-hover');
+            const header = section.querySelector('.menu-header');
+            
+            const sectionTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            sectionTl.from(header, { y: 20, opacity: 0, duration: 0.6, ease: 'power2.out' })
+                     .from(cards, { y: 40, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'back.out(1.2)' }, "-=0.3");
+        });
+
+        // 4. Basic Filter Logic
+        const filterPills = document.querySelectorAll('.filter-pill');
+        const sections = document.querySelectorAll('.menu-section');
+        
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                // Update styling
+                filterPills.forEach(p => {
+                    p.classList.remove('active', 'border-transparent');
+                    p.classList.add('text-gray-300', 'border-bordercolor');
+                });
+                pill.classList.add('active', 'border-transparent');
+                pill.classList.remove('text-gray-300', 'border-bordercolor');
+
+                const filter = pill.innerText;
+                
+                // Animate out then in
+                gsap.to(sections, {
+                    y: 20, opacity: 0, duration: 0.3, 
+                    onComplete: () => {
+                        sections.forEach(sec => {
+                            if (filter === 'All' || sec.dataset.category === filter) {
+                                sec.style.display = 'block';
+                            } else {
+                                sec.style.display = 'none';
+                            }
+                        });
+                        ScrollTrigger.refresh();
+                        gsap.to(sections, { y: 0, opacity: 1, duration: 0.4, clearProps: "all" });
+                    }
+                });
+            });
+        });
+
+        // Filter automatically if navigating from homepage bento grid
+        if (window.location.hash) {
+            window.addEventListener('load', () => {
+                const hashId = window.location.hash.substring(1);
+                const targetSec = document.getElementById(hashId);
+                
+                if (targetSec) {
+                    const categoryText = targetSec.getAttribute('data-category');
+                    
+                    // Hide all sections except the target one
+                    sections.forEach(sec => {
+                        if (sec.dataset.category === categoryText) {
+                            sec.style.display = 'block';
+                        } else {
+                            sec.style.display = 'none';
+                        }
+                    });
+
+                    // Highlight the correct filter pill
+                    const targetPill = Array.from(filterPills).find(p => p.innerText === categoryText);
+                    if (targetPill) {
+                        filterPills.forEach(p => {
+                            p.classList.remove('active', 'border-transparent');
+                            p.classList.add('text-gray-300', 'border-bordercolor');
+                        });
+                        targetPill.classList.add('active', 'border-transparent');
+                        targetPill.classList.remove('text-gray-300', 'border-bordercolor');
+                    }
+                    
+                    // Ensure we start at the top of the menu page
+                    window.scrollTo(0, 0);
+                    ScrollTrigger.refresh();
+                }
+            });
+        }
+    </script>
+</body>
+</html>

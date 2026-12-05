@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cravewalabite.com/sitemap.xml

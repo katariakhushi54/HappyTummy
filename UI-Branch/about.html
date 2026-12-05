@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-secondary">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Crave Wala Bite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,400&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cabinet Grotesk', 'sans-serif'],
+                        body: ['Satoshi', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#111111',
+                        secondary: '#F5F5F5',
+                        bordercolor: '#262626',
+                        accent: '#FFB800',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            overflow-x: hidden;
+            background-color: #F5F5F5;
+            color: #111111;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 45%, rgba(10, 10, 10, 0.2) 100%), url('about-hero.webp');
+            background-size: cover;
+            background-position: center 30%;
+        }
+
+        .space-bg {
+            background-image: linear-gradient(to right, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.6) 100%), url('our-space.webp');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .promise-bg {
+            background-image: linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 40%, rgba(10, 10, 10, 0) 100%), url('hero-bg.webp');
+            background-size: cover;
+            background-position: right center;
+        }
+
+        .btn-joy {
+            transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+        }
+        .btn-joy:hover {
+            transform: scale(1.04) translateY(-1px);
+        }
+        .btn-joy:active {
+            transform: scale(0.96);
+            transition: transform 100ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .icon-circle {
+            background-color: #e5e5e5;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 300ms ease;
+        }
+        .feature-group:hover .icon-circle {
+            transform: scale(1.1);
+            background-color: #d4d4d4;
+        }
+    </style>
+
+    <!-- Local SEO & Business Meta -->
+    <meta name="description" content="Crave Wala Bite - A cozy cafe and restaurant near Galaxy Diamond Plaza, Greater Noida West. Burgers, pizzas, pastas, and good vibes.">
+    <meta property="og:title" content="Crave Wala Bite | EVERY CRAVE HITS DIFFERENT">
+    <meta property="og:description" content="Drop by for a quick bite, a study break, or a long chat with friends. Near Galaxy Diamond Plaza.">
+    <meta property="og:type" content="restaurant.menu">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Crave Wala Bite",
+      "image": "https://example.com/our-story.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Near Galaxy Diamond Plaza",
+        "addressLocality": "Greater Noida West",
+        "addressRegion": "UP",
+        "addressCountry": "IN"
+      },
+      "servesCuisine": ["Burgers", "Pizza", "Pasta", "Cafe"],
+      "priceRange": "₹"
+    }
+    </script>
+
+
+    <!-- Google tag (gtag.js) Placeholder -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+</head>
+<body class="font-body antialiased">
+
+    <!-- HERO SECTION -->
+    <section class="relative w-full min-h-[55vh] flex flex-col hero-bg border-b border-bordercolor text-white">
+        <!-- Navbar -->
+        <nav class="absolute md:fixed top-0 left-0 w-full px-6 md:px-12 py-4 flex justify-between items-center z-[100] pointer-events-auto nav-reveal bg-transparent md:bg-[#0a0a0a]/80 md:backdrop-blur-xl border-b border-transparent md:border-white/5 transition-all">
+            <!-- Logo -->
+            <a href="index.html" class="flex flex-col group cursor-pointer">
+                <div class="flex items-center gap-1">
+                    <span class="font-sans font-bold text-2xl tracking-tight">Crave Wala Bite</span>
+                    <i class="ph-fill ph-sparkle text-[12px] mb-3 text-white group-hover:text-yellow-400 transition-colors duration-500"></i>
+                </div>
+                <span class="text-[9px] tracking-[0.25em] text-gray-400 font-bold uppercase mt-0.5">EVERY CRAVE HITS DIFFERENT</span>
+            </a>
+
+            <!-- Links -->
+            <div class="hidden md:flex items-center gap-10">
+                <div class="relative group cursor-pointer">
+                    <a href="index.html" class="font-sans font-medium text-[16px] text-gray-300 group-hover:text-white transition-colors">Home</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <a href="menu.html" class="font-sans font-medium text-[16px] text-gray-300 group-hover:text-white transition-colors">Menu</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <a href="about.html" class="font-sans font-bold text-[16px] text-white">About</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-100 transition-transform duration-300"></div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <a href="visit.html" class="font-sans font-medium text-[16px] text-gray-300 group-hover:text-white transition-colors">Visit</a>
+                    <div class="absolute -bottom-1 left-0 w-full h-[2px] bg-white origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <a href="#" class="btn-order bg-white text-primary px-3 py-2 md:px-6 md:py-2.5 rounded font-sans font-bold text-[11px] md:text-sm flex items-center gap-1 md:gap-2 whitespace-nowrap shrink-0 btn-joy shadow-[0_4px_14px_0_rgba(255,255,255,0.2)]">
+                <i class="ph ph-shopping-bag text-lg"></i>
+                <span class="md:hidden">Order</span><span class="hidden md:inline">Order Now</span>
+            </a>
+        </nav>
+
+        <!-- Hero Content -->
+        <div class="flex-1 flex flex-col justify-center relative z-50 pointer-events-auto px-6 md:px-12 w-full z-10 pt-36 md:pt-32 pb-12">
+            <div class="max-w-2xl hero-content">
+                <span class="text-[11px] font-bold tracking-[0.3em] text-gray-400 mb-4 uppercase block tag-reveal">About Us</span>
+                
+                <h1 class="font-sans font-bold text-[clamp(3.5rem,5.5vw,5.5rem)] leading-[1.05] tracking-tight mb-4 title-reveal max-w-[800px]">
+                    More Than Just a Bite
+                </h1>
+                
+                <p class="text-gray-300 text-[17px] leading-relaxed max-w-sm p-reveal font-medium">
+                    Great food brings people together. That's what Crave Wala Bite is all about.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="py-12 md:py-24 px-6 md:px-12 max-w-[1400px] mx-auto bg-secondary">
+        <div class="flex flex-col md:flex-row items-center gap-16 w-full">
+            <!-- Text Left -->
+            <div class="w-full md:w-1/2 flex flex-col items-start story-text">
+                <span class="text-[11px] font-bold tracking-[0.3em] text-gray-500 mb-6 uppercase">Our Story</span>
+                <h2 class="font-sans font-bold text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.1] tracking-tight mb-6 text-primary">
+                    A Cozy Spot Near You
+                </h2>
+                <p class="text-gray-600 text-[17px] leading-relaxed mb-6 font-medium">
+                    Crave Wala Bite is a cozy cafe located inside Galaxy Diamond Plaza, Gaur City 1, Greater Noida West, created for food lovers who enjoy good food, great company and a relaxed atmosphere.
+                </p>
+                <p class="text-gray-600 text-[17px] leading-relaxed mb-10 font-medium">
+                    Whether you're here for a quick bite, a study break, or a long chat with friends, we've got a menu and a space that feels just right.
+                </p>
+                <a href="menu.html" class="bg-primary text-white px-8 py-3.5 rounded-lg font-sans font-bold text-[15px] flex items-center gap-2 btn-joy shadow-[0_8px_30px_rgb(0,0,0,0.12)]">
+                    View Menu
+                    <i class="ph ph-arrow-right font-bold"></i>
+                </a>
+            </div>
+            
+            <!-- Image Right -->
+            <div class="w-full md:w-1/2 h-[500px] rounded-2xl overflow-hidden shadow-2xl story-image">
+                <img src="our-story.webp" alt="Cafe Interior" class="w-full h-[120%] object-cover object-center grayscale-[10%]">
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES ROW -->
+    <section class="py-12 md:py-16 px-6 md:px-12 max-w-[1400px] mx-auto bg-secondary border-t border-gray-200">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-4 md:gap-4 md:divide-x divide-gray-200 features-row mt-4 md:mt-0">
+            <div class="flex flex-col items-center text-center px-2 py-2 md:px-6 md:py-0 feature-group cursor-default">
+                <div class="icon-circle mb-4 scale-90 md:scale-100">
+                    <i class="ph ph-leaf text-2xl text-primary"></i>
+                </div>
+                <h3 class="font-sans font-bold text-[15px] md:text-lg leading-tight mb-2 max-w-[130px] md:max-w-none">Fresh Ingredients</h3>
+                <p class="text-gray-500 text-[12px] md:text-sm font-medium leading-snug md:leading-relaxed px-1 md:px-0">Simple ingredients, full of flavour.</p>
+            </div>
+            <div class="flex flex-col items-center text-center px-2 py-2 md:px-6 md:py-0 feature-group cursor-default">
+                <div class="icon-circle mb-4 scale-90 md:scale-100">
+                    <i class="ph ph-coffee text-2xl text-primary"></i>
+                </div>
+                <h3 class="font-sans font-bold text-[15px] md:text-lg leading-tight mb-2 max-w-[130px] md:max-w-none">Great Taste</h3>
+                <p class="text-gray-500 text-[12px] md:text-sm font-medium leading-snug md:leading-relaxed px-1 md:px-0">Food that keeps you coming back.</p>
+            </div>
+            <div class="flex flex-col items-center text-center px-2 py-2 md:px-6 md:py-0 feature-group cursor-default">
+                <div class="icon-circle mb-4 scale-90 md:scale-100">
+                    <i class="ph ph-users-three text-2xl text-primary"></i>
+                </div>
+                <h3 class="font-sans font-bold text-[15px] md:text-lg leading-tight mb-2 max-w-[130px] md:max-w-none">A Cozy Hangout</h3>
+                <p class="text-gray-500 text-[12px] md:text-sm font-medium leading-snug md:leading-relaxed px-1 md:px-0">Good food tastes better together.</p>
+            </div>
+            <div class="flex flex-col items-center text-center px-2 py-2 md:px-6 md:py-0 feature-group cursor-default">
+                <div class="icon-circle mb-4 scale-90 md:scale-100">
+                    <i class="ph ph-map-pin text-2xl text-primary"></i>
+                </div>
+                <h3 class="font-sans font-bold text-[15px] md:text-lg leading-tight mb-2 max-w-[130px] md:max-w-none">Right Near You</h3>
+                <p class="text-gray-500 text-[12px] md:text-sm font-medium leading-snug md:leading-relaxed px-1 md:px-0">Find us near Galaxy Diamond Plaza, Greater Noida West.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR SPACE (Cinematic Parallax) -->
+    <section class="relative w-full h-[60vh] flex flex-col justify-center space-bg text-white overflow-hidden px-6 md:px-12 space-section">
+        <div class="max-w-[1400px] w-full mx-auto relative z-10">
+            <div class="max-w-xl space-content">
+                <span class="text-[11px] font-bold tracking-[0.3em] text-gray-400 mb-6 uppercase block">Our Space</span>
+                <h2 class="font-sans font-bold text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] tracking-tight mb-6">
+                    Food. Friends. Good Vibes.
+                </h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-10 max-w-sm font-medium">
+                    A comfortable space, delicious food and a vibe that makes every visit better.
+                </p>
+                <a href="visit.html" class="bg-white text-primary w-fit px-8 py-3.5 rounded-lg font-sans font-bold text-[15px] flex items-center gap-2 btn-joy shadow-[0_4px_14px_0_rgba(255,255,255,0.2)]">
+                    Plan a Visit
+                    <i class="ph ph-arrow-right font-bold"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR PROMISE (Cinematic Parallax) -->
+    <section class="relative w-full h-[60vh] flex flex-col justify-center promise-bg text-white overflow-hidden px-6 md:px-12 promise-section border-t border-[#222]">
+        <div class="max-w-[1400px] w-full mx-auto relative z-10">
+            <div class="max-w-xl promise-content">
+                <span class="text-[11px] font-bold tracking-[0.3em] text-gray-400 mb-6 uppercase block">Our Promise</span>
+                <h2 class="font-sans font-bold text-[clamp(2.5rem,4vw,4rem)] leading-[1.05] tracking-tight mb-6">
+                    Good Food Better Mood
+                </h2>
+                <div class="w-12 h-1 bg-white mb-6"></div>
+                <p class="text-gray-300 text-lg leading-relaxed max-w-sm font-medium">
+                    At Crave Wala Bite, we believe good food can make any day better.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+        <!-- FOOTER -->
+    <footer class="bg-[#050505] text-white pt-16 pb-12 px-6 md:px-12 border-t border-[#222]">
+        <div class="max-w-[1400px] mx-auto">
+            <!-- Top Row -->
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end gap-10 mb-16 text-center md:text-left">
+                
+                <!-- Logo & Brand -->
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="font-sans font-bold text-3xl tracking-tight">Crave Wala Bite</span>
+                    </div>
+                    <span class="text-[10px] tracking-[0.25em] text-gray-500 font-bold uppercase mt-1">EVERY CRAVE HITS DIFFERENT</span>
+                </div>
+
+                <!-- Action Links -->
+                <div class="flex flex-col md:flex-row items-center gap-6 md:gap-10 w-full md:w-auto">
+                    <div class="flex flex-wrap justify-center items-center gap-6 md:gap-10">
+                        <a href="#" class="btn-directions flex items-center gap-2 font-sans font-bold text-[13px] md:text-[14px] text-gray-400 hover:text-white transition-colors cursor-pointer uppercase tracking-wider">
+                            <i class="ph ph-map-pin text-lg"></i> Directions
+                        </a>
+                        <a href="tel:+919266347430" class="flex items-center gap-2 font-sans font-bold text-[13px] md:text-[14px] text-gray-400 hover:text-white transition-colors cursor-pointer uppercase tracking-wider">
+                            <i class="ph ph-phone text-lg"></i> Call Us
+                        </a>
+                        <a href="mailto:cravewalabite@gmail.com" class="flex items-center gap-2 font-sans font-bold text-[13px] md:text-[14px] text-gray-400 hover:text-white transition-colors cursor-pointer uppercase tracking-wider">
+                            <i class="ph ph-envelope text-lg"></i> Email Us
+                        </a>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 md:gap-6 md:ml-4 md:pl-8 md:border-l border-[#333] pt-6 md:pt-0 w-full md:w-auto justify-center md:justify-start border-t md:border-t-0 mt-2 md:mt-0">
+                        <a href="#" class="link-instagram text-gray-400 hover:text-white btn-joy p-2 hover:bg-[#1a1a1a] rounded-full cursor-pointer"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="link-whatsapp text-gray-400 hover:text-white btn-joy p-2 hover:bg-[#1a1a1a] rounded-full cursor-pointer"><i class="ph ph-whatsapp-logo text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-[#1a1a1a] text-[13px] font-medium text-gray-500 text-center md:text-left">
+                <p>&copy; 2024 Crave Wala Bite. All rights reserved.</p>
+                <div class="flex items-center gap-2 text-gray-400 justify-center">
+                    <i class="ph-fill ph-map-pin text-sm text-gray-500"></i>
+                    <span>Galaxy Diamond Plaza, Greater Noida West</span>
+                </div>
+                <a href="legal.html" class="hover:text-white transition-colors">Privacy & Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Animation Logic -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Entrance Animations (Staging & Anticipation)
+        const tl = gsap.timeline();
+        
+        tl.from('.nav-reveal', { y: -20, opacity: 0, duration: 1, ease: 'power3.out' })
+          .from('.tag-reveal', { y: 20, opacity: 0, duration: 0.8, ease: 'power2.out' }, "-=0.6")
+          .from('.title-reveal', { y: 30, opacity: 0, duration: 1, ease: 'power4.out' }, "-=0.6")
+          .from('.p-reveal', { y: 20, opacity: 0, duration: 0.8, ease: 'power3.out' }, "-=0.6");
+
+        // 2. Story Section Reveal
+        gsap.from('.story-text', {
+            x: -40, opacity: 0, duration: 1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.story-text', start: 'top 80%' }
+        });
+        
+        // Image Parallax within Story
+        gsap.to('.story-image img', {
+            yPercent: -15, ease: 'none',
+            scrollTrigger: { trigger: '.story-image', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+
+        // 3. Features Staggered Pop
+        gsap.from('.feature-group', {
+            y: 30, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'back.out(1.5)',
+            scrollTrigger: { trigger: '.features-row', start: 'top 85%' }
+        });
+
+        // 4. Parallax Backgrounds (Our Space & Our Promise)
+        gsap.to('.space-section', {
+            backgroundPosition: '50% 100%', ease: 'none',
+            scrollTrigger: { trigger: '.space-section', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+        gsap.from('.space-content', {
+            y: 50, opacity: 0, duration: 1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.space-section', start: 'top 70%' }
+        });
+
+        gsap.to('.promise-section', {
+            backgroundPosition: '100% 100%', ease: 'none',
+            scrollTrigger: { trigger: '.promise-section', start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+        gsap.from('.promise-content', {
+            y: 50, opacity: 0, duration: 1, ease: 'power3.out',
+            scrollTrigger: { trigger: '.promise-section', start: 'top 70%' }
+        });
+    </script>
+    <script src="business.js?v=1789236355"></script>
+</body>
+</html>

@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Tummy — Wholesome Meals, Delivered to You</title>
+    
+    <!-- Google Fonts: Playfair Display (Display Serif Anchor), Plus Jakarta Sans (Body/UI), JetBrains Mono (Macros/Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f2f7ef',
+                            100: '#eaf3eb',
+                            200: '#c6dfcb',
+                            500: '#16a34a',
+                            700: '#15803d',
+                            800: '#0e6233',
+                            900: '#094524',
+                            950: '#072313',
+                        },
+                        ink: '#132117',
+                        muted: '#556358'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="style.css?v=hd34">
+    
+    <!-- Dev View Filtering Support -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const view = params.get('view');
+        if (view === 'showcase' || view === 'menu') {
+            document.documentElement.classList.add('view-showcase');
+        } else if (view === 'philosophy') {
+            document.documentElement.classList.add('view-philosophy');
+        }
+    </script>
+    <style>
+        .view-showcase #hero, .view-showcase #philosophy { display: none !important; }
+        .view-philosophy #hero, .view-philosophy #showcase { display: none !important; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden text-[#132117] bg-[#F7F9F4] font-sans selection:bg-[#EAF3EB] selection:text-[#0E6233]">
+
+    <!-- STICKY FLOATING HEADER (High-Contrast Frosted Surface Across Light & Dark Sections) -->
+    <header id="sticky-header" class="fixed top-0 left-0 right-0 z-40 bg-[#F7F9F4]/95 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3 px-4 sm:px-10 transform -translate-y-full opacity-0">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+            <a href="#hero" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <div class="w-8 h-8 rounded-full theme-brand-bg text-white flex items-center justify-center p-1.5 shrink-0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </div>
+                <span class="font-sans font-extrabold text-base sm:text-lg theme-brand-text tracking-tight whitespace-nowrap" data-cms="site.brandName">Happy Tummy</span>
+            </a>
+
+            <nav aria-label="Sticky quick navigation" class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#132117]">
+                <a href="#philosophy" class="theme-brand-nav-link transition-colors">Standards</a>
+                <a href="#showcase" class="theme-brand-nav-link transition-colors flex items-center gap-1.5">
+                    <i class="ph-bold ph-fork-knife theme-brand-text" aria-hidden="true"></i> <span id="home-menu-count-sticky">Menu (8)</span>
+                </a>
+                <a href="#reviews" class="theme-brand-nav-link transition-colors">Reviews</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="sticky-cart-btn" type="button" aria-expanded="false" aria-controls="cart-drawer" class="relative hidden md:flex items-center gap-2 px-3.5 sm:px-4 min-h-[40px] rounded-full theme-brand-btn text-xs sm:text-sm font-bold shadow-sm active:scale-95 shrink-0">
+                    <i class="ph-bold ph-shopping-bag text-base" aria-hidden="true"></i>
+                    <span>Cart</span>
+                    <span class="cart-badge-count tabular-nums bg-white theme-brand-text text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">1</span>
+                </button>
+                <button id="sticky-mobile-nav-open" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center bg-[#EAF3EB] border border-[#C6DFCB] text-[#0E6233] active:scale-95 transition-[background-color,transform] duration-150">
+                    <i class="ph-bold ph-list text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+
+    <main id="main-content">
+    <!-- =========================================================================
+         SECTION 1: HERO SECTION (100% CODED SEMANTIC FRONTEND — FLUID & SELECTABLE)
+         ========================================================================= -->
+    <section id="hero" aria-labelledby="hero-heading" class="hero-section relative bg-paper-grain m-0 p-0">
+        
+        <!-- 1. Pure SVG Top-Left Dish-Synced Botanical Wave -->
+        <div aria-hidden="true" class="absolute top-0 left-0 w-[265px] min-[380px]:w-[295px] sm:w-[clamp(375px,31vw,560px)] pointer-events-none z-10 overflow-hidden">
+            <svg viewBox="0 0 638 490" class="w-full h-auto drop-shadow-sm" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="theme-brand-fill" d="M 0,0 L 638,0 C 510,75 410,115 325,145 C 230,175 140,280 100,401 C 70,460 30,485 0,490 Z" fill="#0E6233"/>
+            </svg>
+        </div>
+
+        <!-- 2. Full-Width Botanical Threshold Wave Seamlessly Merging Hero Into #philosophy -->
+        <div aria-hidden="true" class="absolute -bottom-px left-0 right-0 w-full pointer-events-none z-10 overflow-hidden leading-none">
+            <svg viewBox="0 0 1440 240" class="w-full h-28 sm:h-44 md:h-56 lg:h-64" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="theme-brand-fill" d="M 0,240 L 0,204 C 340,214 610,202 815,166 C 1020,130 1190,42 1440,0 L 1440,240 Z" fill="#0E6233"/>
+            </svg>
+        </div>
+
+        <!-- 3. Ambient Chickpeas & Cracked Peppercorns Layer (Hidden on narrow mobile text corridors) -->
+        <div aria-hidden="true" class="hidden sm:block absolute inset-0 pointer-events-none z-[12] overflow-hidden">
+            <div class="absolute left-[19%] top-[48%] w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#b45309] shadow-sm transform rotate-45"></div>
+            <div class="absolute left-[80%] top-[30%] w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#b45309] shadow-sm transform -rotate-12"></div>
+            <div class="absolute left-[78%] top-[78%] w-3 h-3 rounded-full bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#b45309] shadow-sm"></div>
+
+            <div class="absolute left-[16%] top-[72%] w-1.5 h-1.5 rounded-full bg-[#132117] opacity-75"></div>
+            <div class="absolute left-[17%] top-[73%] w-2 h-2 rounded-full bg-[#132117] opacity-85"></div>
+            <div class="absolute left-[15.5%] top-[74%] w-1.5 h-1.5 rounded-full bg-[#132117] opacity-70"></div>
+
+            <div class="absolute left-[76%] top-[38%] w-2 h-2 rounded-full bg-[#132117] opacity-85"></div>
+            <div class="absolute left-[75.2%] top-[40.5%] w-1.5 h-1.5 rounded-full bg-[#132117] opacity-75"></div>
+            <div class="absolute left-[77%] top-[42%] w-1.5 h-1.5 rounded-full bg-[#132117] opacity-70"></div>
+        </div>
+
+        <!-- 4. Floating Garnishes (Separated .hero-float-wrap parallax + .hero-float-img CSS float; zero transform conflict) -->
+        <div id="hero-floating-garnishes" aria-hidden="true" class="absolute inset-0 pointer-events-none z-[15] overflow-hidden">
+            <!-- Mobile-Only Upper Sky Accent (Guaranteed clear of green wave & pill across 667–932px viewports) -->
+            <div class="hero-float-wrap sm:hidden absolute right-[10%] top-[11.5%] w-10" data-speed="1.1">
+                <img src="assets/hero/hero_basil_2.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_10px_16px_rgba(19,33,23,0.14)]">
+            </div>
+
+            <!-- 1. Tomato Half (Top Left, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[15%] top-[20%] w-14 md:w-16" data-speed="1.2">
+                <img src="assets/hero/hero_tomato_1.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_20px_rgba(19,33,23,0.16)]">
+            </div>
+            <!-- 2. Cucumber Slice (Mid Left, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[10.5%] top-[40%] w-16 md:w-[74px]" data-speed="0.8">
+                <img src="assets/hero/hero_cucumber.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_20px_rgba(19,33,23,0.15)]">
+            </div>
+            <!-- 3. Red Onion Ring 1 (Lower Left, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[9%] top-[61%] w-16 md:w-[72px]" data-speed="1.4">
+                <img src="assets/hero/hero_onion_ring_1.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_18px_rgba(19,33,23,0.15)]">
+            </div>
+            <!-- 4. Basil Leaf 1 (Left near bowl, md+) -->
+            <div class="hero-float-wrap hidden md:block absolute left-[21%] top-[61.5%] w-[68px] lg:w-[82px]" data-speed="0.9">
+                <img src="assets/hero/hero_basil_1.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_10px_16px_rgba(19,33,23,0.14)]">
+            </div>
+            <!-- 5. Tomato 2 (Bottom Left, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[13%] top-[80%] w-14 md:w-[62px]" data-speed="1.1">
+                <img src="assets/hero/hero_tomato_2.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_20px_rgba(19,33,23,0.16)]">
+            </div>
+
+            <!-- 6. Basil Leaf 2 (Top Right, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[86.5%] top-[22%] w-16 md:w-[74px]" data-speed="1.3">
+                <img src="assets/hero/hero_basil_2.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_18px_rgba(19,33,23,0.14)]">
+            </div>
+            <!-- 7. Tomato 3 (Mid Right, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[73.5%] top-[50%] w-14 md:w-[64px]" data-speed="0.9">
+                <img src="assets/hero/hero_tomato_3.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_20px_rgba(19,33,23,0.16)]">
+            </div>
+            <!-- 8. Small Leaf Accent (Mid Right, md+) -->
+            <div class="hero-float-wrap hidden md:block absolute left-[69%] top-[53%] w-9" data-speed="1.1">
+                <img src="assets/hero/hero_parsley.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_6px_12px_rgba(19,33,23,0.12)]">
+            </div>
+            <!-- 9. Red Onion Ring 2 (Mid Right, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[86%] top-[49.5%] w-16 md:w-[76px]" data-speed="1.5">
+                <img src="assets/hero/hero_onion_ring_2.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_18px_rgba(19,33,23,0.15)]">
+            </div>
+            <!-- 10. Juicy Lemon Wedge (Lower Right, sm+) -->
+            <div class="hero-float-wrap hidden sm:block absolute left-[80%] top-[63.5%] w-20 md:w-24" data-speed="1.0">
+                <img src="assets/hero/hero_lemon.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_14px_22px_rgba(19,33,23,0.16)]">
+            </div>
+        </div>
+
+        <!-- 5. Top Full-Width Navbar (Clean Non-Wrapping Mobile & Desktop Alignment) -->
+        <header class="relative z-30 w-full px-4 sm:px-10 lg:px-16 pt-3 sm:pt-4 md:pt-5 flex justify-between items-center gap-3">
+            <!-- Brand Lockup inside Top-Left Green Wave -->
+            <a href="#hero" class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer text-white shrink-0 pl-1 sm:pl-3">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/90 flex items-center justify-center p-1.5 shadow-sm shrink-0 group-hover:scale-105 transition-transform duration-150">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-white">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col whitespace-nowrap">
+                    <span class="font-sans font-extrabold text-[15px] sm:text-xl tracking-tight text-white leading-tight" data-cms="site.brandName">Happy Tummy</span>
+                    <span class="text-[7px] sm:text-[9px] font-bold text-white/90 tracking-[0.18em] sm:tracking-[0.2em] uppercase" data-cms="site.brandSubtext">HEALTHY BITES &amp; BOWLS</span>
+                </div>
+            </a>
+
+            <!-- Right Nav Links (Synced with Site Section Order) -->
+            <nav aria-label="Primary navigation" class="flex items-center gap-2 sm:gap-6 lg:gap-8 text-xs sm:text-sm font-semibold tracking-tight text-[#132117]/85 shrink-0">
+                <a href="#philosophy" class="hidden md:inline-flex items-center min-h-[40px] px-1 theme-brand-nav-link transition-colors duration-150">Standards</a>
+                <a href="#showcase" class="hidden md:flex items-center gap-1.5 text-[#132117] theme-brand-nav-link transition-colors duration-150 min-h-[40px] px-1 group">
+                    <i class="ph-bold ph-fork-knife text-base theme-brand-text group-hover:rotate-12 transition-transform duration-150" aria-hidden="true"></i>
+                    <span id="home-menu-count-nav">Menu (8)</span>
+                </a>
+                <a href="#reviews" class="hidden md:inline-flex items-center min-h-[40px] px-1 theme-brand-nav-link transition-colors duration-150">Reviews</a>
+                
+                <!-- Unified Shopping Bag Trigger (Desktop Top Nav Only — Mobile Uses Bottom Dock) -->
+                <button id="hero-cart-btn" type="button" aria-label="View Cart" aria-expanded="false" aria-controls="cart-drawer" title="View Order Bag" class="relative w-11 h-11 rounded-full hidden md:flex items-center justify-center text-[#132117] theme-brand-hover-tint transition-[background-color,color,transform] duration-150 active:scale-95">
+                    <i class="ph-bold ph-shopping-bag text-xl sm:text-2xl" aria-hidden="true"></i>
+                    <span class="cart-badge-count tabular-nums absolute top-1 right-1 theme-brand-bg text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-sm">1</span>
+                </button>
+
+                <!-- Mobile Menu Button (< 768px) -->
+                <button id="mobile-nav-open" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-11 h-11 rounded-full flex items-center justify-center bg-white/85 border border-[#132117]/10 text-[#132117] theme-brand-hover-tint active:scale-95 transition-[background-color,transform] duration-150">
+                    <i class="ph-bold ph-list text-xl" aria-hidden="true"></i>
+                </button>
+            </nav>
+        </header>
+
+        <!-- 6. Center Hero Typography + Connected 5-Bowl Star-of-the-Show Composition -->
+        <div class="relative z-20 w-full max-w-6xl mx-auto px-5 flex-1 flex flex-col items-center justify-center pt-2 pb-6 sm:pb-10">
+            <div class="w-full max-w-4xl mx-auto text-center flex flex-col items-center mb-5 sm:mb-7">
+            
+            <!-- Dish-Harmonized Category Pill -->
+            <p class="hero-stagger inline-flex items-center gap-2 px-4 py-1 rounded-full theme-brand-tint-pill border text-[10px] sm:text-xs font-mono font-semibold tracking-[0.14em] uppercase mb-3 sm:mb-3.5 shadow-sm" data-cms="hero.pillText">
+                CLEAN • HIGH PROTEIN • DELICIOUS
+            </p>
+
+            <!-- Display Serif Headline (Balanced Weight 700, Fluid Large Scale, Fully Selectable) -->
+            <div class="hero-stagger relative w-full max-w-4xl mx-auto mb-3.5 sm:mb-4">
+                <h1 id="hero-heading" class="hero-headline font-serif font-bold text-[#132117]">
+                    <span class="relative inline-block">
+                        <span data-cms="hero.titleLine1">Wholesome Meals,</span>
+                        <!-- Pure SVG Top-Right Highlight Spark Rays -->
+                        <svg aria-hidden="true" class="absolute -top-3 sm:-top-4 -right-6 sm:-right-9 w-5 sm:w-8 overflow-visible pointer-events-none" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="theme-highlight-stroke" d="M 6 22 L 2 12" stroke="#84cc16" stroke-width="3" stroke-linecap="round"/>
+                            <path class="theme-highlight-stroke" d="M 18 16 L 22 4" stroke="#84cc16" stroke-width="3" stroke-linecap="round"/>
+                            <path class="theme-highlight-stroke" d="M 28 26 L 34 18" stroke="#84cc16" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </span><br>
+                    <span class="relative inline-block theme-brand-text italic font-semibold">
+                        <span data-cms="hero.titleLine2">Delivered to You</span>
+                        <!-- Pure SVG Hand-Drawn Highlight Swoosh Underline -->
+                        <svg aria-hidden="true" class="absolute -bottom-2 sm:-bottom-3 left-1/2 -translate-x-1/2 w-[78%] max-w-[320px] overflow-visible pointer-events-none" viewBox="0 0 220 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path id="hero-lime-swoosh" class="hero-swoosh-draw theme-highlight-stroke" d="M 6 11 C 70 17 150 17 214 7" stroke="#84cc16" stroke-width="4.5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </h1>
+            </div>
+
+            <!-- 3 Value Proposition Items -->
+            <ul class="hero-stagger flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 sm:gap-8 text-xs sm:text-sm font-semibold text-[#132117]/80 mb-4 sm:mb-5 list-none">
+                <li class="flex items-center gap-2">
+                    <i class="ph-bold ph-leaf text-sm sm:text-base theme-brand-text" aria-hidden="true"></i>
+                    <span data-cms="hero.feature1">Balanced Nutrition</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <i class="ph-bold ph-lightning text-sm sm:text-base theme-brand-text" aria-hidden="true"></i>
+                    <span data-cms="hero.feature2">Up to 25g Protein</span>
+                </li>
+                <li class="flex items-center gap-2">
+                    <i class="ph-bold ph-cooking-pot text-sm sm:text-base theme-brand-text" aria-hidden="true"></i>
+                    <span data-cms="hero.feature3">Chef Crafted</span>
+                </li>
+            </ul>
+
+            <!-- Primary CTA Button + Asymmetric Mobile Side Garnishes in Open Breathable Pockets -->
+            <div class="relative w-full flex justify-center">
+                <div aria-hidden="true" class="hero-float-wrap sm:hidden absolute left-[4%] -top-2 w-10 pointer-events-none" data-speed="0.8">
+                    <img src="assets/hero/hero_cucumber.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_10px_18px_rgba(19,33,23,0.15)]">
+                </div>
+                <div aria-hidden="true" class="hero-float-wrap sm:hidden absolute right-[5%] top-1 w-10 pointer-events-none" data-speed="1.2">
+                    <img src="assets/hero/hero_onion_ring_1.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_10px_18px_rgba(19,33,23,0.15)]">
+                </div>
+                <a href="#showcase" id="hero-order-btn" class="hero-stagger relative z-10 group inline-flex items-center gap-2.5 px-7 sm:px-9 min-h-[46px] py-2.5 sm:py-3 rounded-full theme-brand-btn font-bold text-xs sm:text-sm tracking-wide shadow-md hover:shadow-lg active:scale-[0.97]">
+                    <span data-cms="hero.ctaLabel">Order Now</span>
+                    <i class="ph-bold ph-arrow-right text-sm group-hover:translate-x-1 transition-transform duration-150" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            </div>
+
+            <!-- 7. 5-Bowl Food Cluster (Unclipped Above Fold & Seated Cleanly Over Green Bridge Wave) -->
+            <div class="hero-cluster relative z-[22] select-none pointer-events-none mt-2 sm:mt-0">
+            <div class="relative w-full h-full">
+                <!-- Mobile Scatter Anchored Strictly in Open Triangle Pockets Above/Below Bowls (Zero Obstruction) -->
+                <div aria-hidden="true" class="hero-float-wrap sm:hidden absolute -top-[9%] left-[2%] w-[10.5%] z-[25] pointer-events-none" data-speed="0.9">
+                    <img src="assets/hero/hero_tomato_3.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_10px_18px_rgba(19,33,23,0.16)]">
+                </div>
+                <div aria-hidden="true" class="hero-float-wrap sm:hidden absolute -top-[10%] right-[1.5%] w-[12.5%] z-[25] pointer-events-none" data-speed="1.0">
+                    <img src="assets/hero/hero_lemon.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_12px_20px_rgba(19,33,23,0.16)]">
+                </div>
+                <div aria-hidden="true" class="hero-float-wrap sm:hidden absolute -bottom-[14%] left-[5%] w-[11%] z-[25] pointer-events-none" data-speed="0.8">
+                    <img src="assets/hero/hero_basil_1.png?v=hd2" alt="" class="hero-float-img filter drop-shadow-[0_10px_16px_rgba(19,33,23,0.15)]">
+                </div>
+                <!-- Dish 1 (Back Left): Mexican Salad -->
+                <button type="button" class="absolute left-[16%] top-[3.5%] w-[27%] z-10 pointer-events-auto cursor-pointer bowl-hotspot bg-transparent border-0 p-0" data-dish-index="1" aria-label="Explore Mexican Salad in showcase" title="Mexican Salad — Click to explore in showcase">
+                    <img src="assets/menu/mexican_salad.png" alt="Mexican Salad" class="w-full object-contain filter drop-shadow-[0_12px_22px_rgba(19,33,23,0.18)]">
+                </button>
+
+                <!-- Dish 2 (Back Right): Protein Dhokla -->
+                <button type="button" class="absolute right-[14.5%] top-[3.5%] w-[27%] z-10 pointer-events-auto cursor-pointer bowl-hotspot bg-transparent border-0 p-0" data-dish-index="3" aria-label="Explore Protein Dhokla in showcase" title="Protein Dhokla — Click to explore in showcase">
+                    <img src="assets/menu/protein_dhokla.png" alt="Protein Dhokla" class="w-full object-contain filter drop-shadow-[0_12px_22px_rgba(19,33,23,0.18)]">
+                </button>
+
+                <!-- Dish 3 (Front Left): Chocolate Smoothie Bowl -->
+                <button type="button" class="absolute left-[0%] bottom-[4.5%] w-[31.5%] z-20 pointer-events-auto cursor-pointer bowl-hotspot bg-transparent border-0 p-0" data-dish-index="5" aria-label="Explore Chocolate Smoothie Bowl in showcase" title="Chocolate Smoothie Bowl — Click to explore in showcase">
+                    <img src="assets/menu/chocolate_smoothie_bowl.png" alt="Chocolate Smoothie Bowl" class="w-full object-contain filter drop-shadow-[0_16px_30px_rgba(19,33,23,0.22)]">
+                </button>
+
+                <!-- Dish 4 (Front Right): Fresh Ragi Frankie -->
+                <button type="button" class="absolute right-[0%] bottom-[4.5%] w-[31.5%] z-20 pointer-events-auto cursor-pointer bowl-hotspot bg-transparent border-0 p-0" data-dish-index="7" aria-label="Explore Fresh Ragi Frankie in showcase" title="Fresh Ragi Frankie — Click to explore in showcase">
+                    <img src="assets/menu/ragi_frankie.png" alt="Fresh Ragi Frankie" class="w-full object-contain filter drop-shadow-[0_16px_30px_rgba(19,33,23,0.22)]">
+                </button>
+
+                <!-- Dish 5 (Center Stage): Falafel Salad -->
+                <button type="button" class="absolute left-1/2 -translate-x-1/2 bottom-0 w-[45.5%] z-30 pointer-events-auto cursor-pointer bowl-hotspot bg-transparent border-0 p-0" data-dish-index="0" aria-label="Explore Falafel Salad in showcase" title="Falafel Salad — Click to explore in showcase">
+                    <img src="assets/menu/falafel_salad.png" alt="Falafel Salad Bowl" class="w-full object-contain filter drop-shadow-[0_22px_42px_rgba(19,33,23,0.26)]">
+                </button>
+            </div>
+        </div>
+        </div>
+
+    </section>
+
+
+    <!-- Leafli-Inspired Deep Forest Green Side Panel (< 768px) -->
+    <div id="mobile-nav-overlay" class="fixed inset-0 z-50 bg-[#132117]/65 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"></div>
+    <aside id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed top-0 right-0 bottom-0 z-50 w-[88vw] max-w-[345px] bg-gradient-to-b from-[#0E4A26] to-[#082E17] text-white shadow-2xl transform translate-x-full flex flex-col justify-between p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden overflow-y-auto">
+        <div>
+            <!-- Top Brand + Circular Close Button -->
+            <div class="flex items-center justify-between mb-8">
+                <a href="#hero" class="mobile-nav-link flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-[#B6DD42] text-[#09381C] flex items-center justify-center p-1.5 shrink-0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                    </div>
+                    <span class="font-serif italic font-bold text-xl tracking-tight text-[#B6DD42]" data-cms="site.brandName">Happy Tummy</span>
+                </a>
+                <button id="mobile-nav-close" type="button" aria-label="Close Navigation Menu" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 text-white flex items-center justify-center active:scale-95 transition-colors">
+                    <i class="ph-bold ph-x text-base" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- Editorial Serif Primary Links -->
+            <nav aria-label="Mobile menu navigation" class="flex flex-col space-y-2.5 mb-7 pb-6 border-b border-white/15">
+                <a href="menu.html" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Full Menu</a>
+                <a href="#philosophy" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Our Standards</a>
+                <a href="#reviews" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Reviews</a>
+                <a href="policies.html#faqs" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Kitchen Docs</a>
+            </nav>
+
+            <!-- Highlighted Kitchen Callout Card -->
+            <a href="menu.html" class="mobile-nav-link flex items-center gap-3.5 rounded-2xl bg-[#B6DD42] hover:bg-[#C5E955] text-[#09381C] px-4 py-3.5 shadow-lg mb-3.5 transition-colors">
+                <div class="w-9 h-9 rounded-full bg-[#09381C]/12 flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-bowl-food text-lg" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                    <span class="block font-sans font-extrabold text-[13.5px] leading-tight">Order Fresh Bowls</span>
+                    <span class="block text-[11px] font-medium text-[#09381C]/80 mt-0.5" data-cms="timingsAndDelivery.expressShortText">35-min express · Free above ₹399</span>
+                </div>
+            </a>
+
+            <!-- 2x2 Frosted Policy & Help Documentation Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="policies.html#faqs" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">FAQs</a>
+                <a href="policies.html#refunds" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">Refunds</a>
+                <a href="policies.html#terms" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">Terms &amp; Allergens</a>
+                <a href="policies.html#contact" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">Contact</a>
+                <a href="policies.html#privacy" class="mobile-nav-link col-span-2 rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 flex items-center justify-between transition-colors">
+                    <span>Privacy &amp; Data Protection Policy</span>
+                    <i class="ph-bold ph-shield-check text-sm text-[#B6DD42]" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <p class="font-serif italic text-[17px] text-[#C8E858] mt-8 pt-4" data-cms="site.tagline">
+            Honest ingredients. Happy tummies.
+        </p>
+    </aside>
+
+
+    <!-- =========================================================================
+         SECTION 2: CLEAN FOOD STANDARDS (Dish-Harmonized Upper Canvas -> Pastel Slope)
+         ========================================================================= -->
+    <section id="philosophy" aria-labelledby="philosophy-heading" class="scroll-mt-16 relative -mt-px w-full pt-14 sm:pt-20 lg:pt-24 text-white overflow-hidden">
+
+        <!-- Unified Editorial Header (Mobile & Desktop Left-Aligned Over Deep Botanical Emerald) -->
+        <div class="max-w-7xl mx-auto px-5 sm:px-10 md:px-14 relative z-10 pb-8 sm:pb-12 lg:pb-14">
+            <div class="text-left max-w-3xl">
+                <span class="text-[10.5px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.20em] text-[#B8E143] inline-block mb-3 sm:mb-4" data-cms="promise.eyebrow">
+                    THE HAPPY TUMMY PROMISE
+                </span>
+                <h2 id="philosophy-heading" class="font-serif font-bold text-[25px] min-[390px]:text-[27.5px] sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[56px] tracking-tight leading-[1.12] lg:leading-[1.06] text-[#FAFDF8]">
+                    <span data-cms="promise.headingLine1">Clean Food Architecture.</span><br>
+                    <span data-cms="promise.headingLine2Lead">Zero Shortcuts,</span> <span class="italic font-semibold text-[#C8E858]" data-cms="promise.headingLine2Accent">pure vitality.</span>
+                </h2>
+            </div>
+        </div>
+
+        <!-- Dynamic Canvas + Lush Organic Bottom Wave Into Menu Showcase -->
+        <div class="relative w-full pb-28 sm:pb-40 lg:pb-48 pt-1 sm:pt-2 lg:pt-0 overflow-hidden">
+            <div id="philosophy-upper-bg" aria-hidden="true" class="absolute inset-0 pointer-events-none"></div>
+
+            <!-- Lush Sculpted Botanical Wave Synced to Active Dish Stage Canvas -->
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] w-full overflow-hidden leading-none h-24 sm:h-40 lg:h-[205px]">
+                <svg viewBox="0 0 1440 240" preserveAspectRatio="none" class="w-full h-full">
+                    <path id="philosophy-slope-path" d="M 0,240 L 0,204 C 340,214 610,202 815,166 C 1020,130 1190,42 1440,0 L 1440,240 Z" fill="#E3F1DF"/>
+                </svg>
+            </div>
+
+            <!-- DESKTOP (>= 1024px): Horizontal Scroll-Traced Botanical Horizon Timeline -->
+            <div class="hidden lg:block max-w-7xl mx-auto px-10 md:px-14 relative z-10">
+                <div id="promise-timeline" class="promise-timeline relative pb-4">
+                    <svg id="promise-wave-svg" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible z-0">
+                        <defs>
+                            <mask id="promise-wave-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="3000" height="1000">
+                                <rect x="-100" y="-100" width="3000" height="1000" fill="white" />
+                                <circle data-mask-node="0" cx="0" cy="0" r="27" fill="black" />
+                                <circle data-mask-node="1" cx="0" cy="0" r="27" fill="black" />
+                                <circle data-mask-node="2" cx="0" cy="0" r="27" fill="black" />
+                                <circle data-mask-node="3" cx="0" cy="0" r="27" fill="black" />
+                            </mask>
+                        </defs>
+                        <path id="promise-wave-track" d="" fill="none" stroke="rgba(184, 225, 67, 0.07)" stroke-width="1.5" stroke-linecap="round" mask="url(#promise-wave-mask)" />
+                        <path id="promise-wave-progress" d="" fill="none" stroke="#B6DD42" stroke-width="2.25" stroke-linecap="round" mask="url(#promise-wave-mask)" />
+                        <circle id="promise-trace-halo" cx="0" cy="0" r="10" fill="rgba(182, 221, 66, 0.24)" opacity="0" />
+                        <circle id="promise-trace-tip" cx="0" cy="0" r="4.25" fill="#D9F99D" opacity="0" />
+                    </svg>
+
+                    <div class="grid grid-cols-4 gap-8 xl:gap-11 relative z-10">
+                        <!-- STEP 01 -->
+                        <article class="promise-step flex flex-col items-start pr-2" data-step-index="0">
+                            <div class="promise-node w-11 h-11 rounded-full font-serif font-bold text-[15px] flex items-center justify-center mb-7 select-none">
+                                01
+                            </div>
+                            <h3 class="promise-copy-title font-serif font-bold text-[20px] xl:text-[22px] text-[#FAFDF8] mb-3 leading-snug tracking-tight">
+                                Cold-Pressed Oils
+                            </h3>
+                            <p class="promise-copy-desc text-[13.5px] xl:text-[14px] text-white/70 leading-relaxed max-w-[30ch]">
+                                Strictly wood-pressed mustard, sesame, and extra virgin olive oil — zero palm or refined seed oils enter our prep line.
+                            </p>
+                        </article>
+
+                        <!-- STEP 02 -->
+                        <article class="promise-step flex flex-col items-start pr-2" data-step-index="1">
+                            <div class="promise-node w-11 h-11 rounded-full font-serif font-bold text-[15px] flex items-center justify-center mb-7 select-none">
+                                02
+                            </div>
+                            <h3 class="promise-copy-title font-serif font-bold text-[20px] xl:text-[22px] text-[#FAFDF8] mb-3 leading-snug tracking-tight">
+                                Prebiotic &amp; Fermented
+                            </h3>
+                            <p class="promise-copy-desc text-[13.5px] xl:text-[14px] text-white/70 leading-relaxed max-w-[30ch]">
+                                Slow-fermented lentil batters, pickled red cabbage, and cool probiotic herb raitas formulated to keep digestion light.
+                            </p>
+                        </article>
+
+                        <!-- STEP 03 -->
+                        <article class="promise-step flex flex-col items-start pr-2" data-step-index="2">
+                            <div class="promise-node w-11 h-11 rounded-full font-serif font-bold text-[15px] flex items-center justify-center mb-7 select-none">
+                                03
+                            </div>
+                            <h3 class="promise-copy-title font-serif font-bold text-[20px] xl:text-[22px] text-[#FAFDF8] mb-3 leading-snug tracking-tight">
+                                Up to 25g Protein
+                            </h3>
+                            <p class="promise-copy-desc text-[13.5px] xl:text-[14px] text-white/70 leading-relaxed max-w-[30ch]">
+                                Balanced macro nutrition (12g–25g protein per bowl) crafted from fresh paneer, moong dal, ragi &amp; sprouts.
+                            </p>
+                        </article>
+
+                        <!-- STEP 04 -->
+                        <article class="promise-step flex flex-col items-start pr-2" data-step-index="3">
+                            <div class="promise-node w-11 h-11 rounded-full font-serif font-bold text-[15px] flex items-center justify-center mb-7 select-none">
+                                04
+                            </div>
+                            <h3 class="promise-copy-title font-serif font-bold text-[20px] xl:text-[22px] text-[#FAFDF8] mb-3 leading-snug tracking-tight">
+                                Zero Refined Sugar
+                            </h3>
+                            <p class="promise-copy-desc text-[13.5px] xl:text-[14px] text-white/70 leading-relaxed max-w-[30ch]">
+                                Natural sweetness sourced purely from ripe bananas, raw dark cacao, Medjool dates &amp; cold-dripped honey.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOBILE / TABLET (< 1024px): Scroll-Traced Swaying Botanical Spine Timeline -->
+            <div class="lg:hidden max-w-2xl mx-auto px-5 sm:px-10 relative z-10">
+                <div id="promise-mobile-timeline" class="promise-timeline relative pb-4">
+                    <svg id="promise-mobile-wave-svg" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none overflow-visible z-0">
+                        <defs>
+                            <mask id="promise-mobile-wave-mask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="2000">
+                                <rect x="-100" y="-100" width="1200" height="2000" fill="white" />
+                                <circle data-mobile-mask-node="0" cx="0" cy="0" r="24" fill="black" />
+                                <circle data-mobile-mask-node="1" cx="0" cy="0" r="24" fill="black" />
+                                <circle data-mobile-mask-node="2" cx="0" cy="0" r="24" fill="black" />
+                                <circle data-mobile-mask-node="3" cx="0" cy="0" r="24" fill="black" />
+                            </mask>
+                        </defs>
+                        <path id="promise-mobile-wave-track" d="" fill="none" stroke="rgba(184, 225, 67, 0.08)" stroke-width="1.5" stroke-linecap="round" mask="url(#promise-mobile-wave-mask)" />
+                        <path id="promise-mobile-wave-progress" d="" fill="none" stroke="#B6DD42" stroke-width="2.25" stroke-linecap="round" mask="url(#promise-mobile-wave-mask)" />
+                        <circle id="promise-mobile-trace-halo" cx="0" cy="0" r="9.5" fill="rgba(182, 221, 66, 0.24)" opacity="0" />
+                        <circle id="promise-mobile-trace-tip" cx="0" cy="0" r="4" fill="#D9F99D" opacity="0" />
+                    </svg>
+
+                    <div class="flex flex-col space-y-6 sm:space-y-7 relative z-10">
+                        <!-- MOBILE STEP 01 -->
+                        <article class="promise-step flex items-start gap-4 sm:gap-5" data-step-index="0">
+                            <div class="promise-node w-10 h-10 shrink-0 rounded-full font-serif font-bold text-[14px] flex items-center justify-center select-none mt-0.5">
+                                01
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="promise-copy-title font-serif font-bold text-[18.5px] sm:text-[20px] text-[#FAFDF8] mb-1 leading-snug tracking-tight">
+                                    Cold-Pressed Oils
+                                </h3>
+                                <p class="promise-copy-desc text-[13px] sm:text-[14px] text-white/75 leading-relaxed max-w-[38ch]">
+                                    Strictly wood-pressed mustard, sesame, and extra virgin olive oil — zero palm or refined seed oils enter our prep line.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- MOBILE STEP 02 -->
+                        <article class="promise-step flex items-start gap-4 sm:gap-5" data-step-index="1">
+                            <div class="promise-node w-10 h-10 shrink-0 rounded-full font-serif font-bold text-[14px] flex items-center justify-center select-none mt-0.5">
+                                02
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="promise-copy-title font-serif font-bold text-[18.5px] sm:text-[20px] text-[#FAFDF8] mb-1 leading-snug tracking-tight">
+                                    Prebiotic &amp; Fermented
+                                </h3>
+                                <p class="promise-copy-desc text-[13px] sm:text-[14px] text-white/75 leading-relaxed max-w-[38ch]">
+                                    Slow-fermented lentil batters, pickled red cabbage, and cool probiotic herb raitas formulated to keep digestion light.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- MOBILE STEP 03 -->
+                        <article class="promise-step flex items-start gap-4 sm:gap-5" data-step-index="2">
+                            <div class="promise-node w-10 h-10 shrink-0 rounded-full font-serif font-bold text-[14px] flex items-center justify-center select-none mt-0.5">
+                                03
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="promise-copy-title font-serif font-bold text-[18.5px] sm:text-[20px] text-[#FAFDF8] mb-1 leading-snug tracking-tight">
+                                    Up to 25g Protein
+                                </h3>
+                                <p class="promise-copy-desc text-[13px] sm:text-[14px] text-white/75 leading-relaxed max-w-[38ch]">
+                                    Balanced macro nutrition (12g–25g protein per bowl) crafted from fresh paneer, moong dal, ragi &amp; sprouts.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- MOBILE STEP 04 -->
+                        <article class="promise-step flex items-start gap-4 sm:gap-5" data-step-index="3">
+                            <div class="promise-node w-10 h-10 shrink-0 rounded-full font-serif font-bold text-[14px] flex items-center justify-center select-none mt-0.5">
+                                04
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="promise-copy-title font-serif font-bold text-[18.5px] sm:text-[20px] text-[#FAFDF8] mb-1 leading-snug tracking-tight">
+                                    Zero Refined Sugar
+                                </h3>
+                                <p class="promise-copy-desc text-[13px] sm:text-[14px] text-white/75 leading-relaxed max-w-[38ch]">
+                                    Natural sweetness sourced purely from ripe bananas, raw dark cacao, Medjool dates &amp; cold-dripped honey.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 3: MERGED MENU ACCORDION + INTERACTIVE DISH EXPLORER (#showcase)
+         ========================================================================= -->
+    <section id="showcase" aria-labelledby="menu-explorer-heading" class="scroll-mt-16 theme-falafel relative -mt-px w-full lg:min-h-[100svh] flex flex-col justify-between overflow-hidden pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-20">
+
+        <!-- Desktop Fluid Organic Morphing Wave on Left (>= 1024px Only) -->
+        <div id="fluid-wave-bg" aria-hidden="true" class="hidden lg:block w-full lg:w-[57%] pointer-events-none overflow-hidden">
+            <svg class="w-full h-full" viewBox="0 0 600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- 1. Mexican Salad: Smoked Jalapeno Olive (Green + Roasted Chipotle) -->
+                    <linearGradient id="blob-gradient-mexican" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4A501F" />
+                        <stop offset="100%" stop-color="#313612" />
+                    </linearGradient>
+                    <!-- 2. Falafel Salad: Original Happy Tummy Botanical Emerald -->
+                    <linearGradient id="blob-gradient-falafel" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0E6233" />
+                        <stop offset="100%" stop-color="#094524" />
+                    </linearGradient>
+                    <!-- 3. Paneer Bowl: Cardamom-Turmeric Botanical Moss -->
+                    <linearGradient id="blob-gradient-paneer" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#4F561B" />
+                        <stop offset="100%" stop-color="#353B10" />
+                    </linearGradient>
+                    <!-- 4. Protein Dhokla: Coriander-Mustard Botanical Herb -->
+                    <linearGradient id="blob-gradient-dhokla" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3F5B1B" />
+                        <stop offset="100%" stop-color="#293E0F" />
+                    </linearGradient>
+                    <!-- 5. Protein Paratha: Roasted Methi Sage Olive -->
+                    <linearGradient id="blob-gradient-paratha" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#425222" />
+                        <stop offset="100%" stop-color="#2B3715" />
+                    </linearGradient>
+                    <!-- 6. Chocolate Smoothie Bowl: Deep Forest-Mint Cacao -->
+                    <linearGradient id="blob-gradient-chocolate" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#29492D" />
+                        <stop offset="100%" stop-color="#19301C" />
+                    </linearGradient>
+                    <!-- 7. Chilla Wrap: Fresh Sprout & Curry-Leaf Emerald -->
+                    <linearGradient id="blob-gradient-chilla" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#186A2B" />
+                        <stop offset="100%" stop-color="#0E481B" />
+                    </linearGradient>
+                    <!-- 8. Ragi Frankie: Mulberry-Thyme Deep Botanical Spruce -->
+                    <linearGradient id="blob-gradient-ragi" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#384733" />
+                        <stop offset="100%" stop-color="#232E20" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Fluid Morphing Wave Path (G1-Smooth Collinear Organic Silhouette) -->
+                <path id="organic-blob-path"
+                      d="M 0,46 C 310,24 526.3,93.1 556,224 C 594.5,393.8 577.0,626.5 542,798 C 518.4,913.6 365,982 0,962 Z" 
+                      fill="url(#blob-gradient-falafel)" />
+            </svg>
+        </div>
+
+        <!-- Desktop Complete Right-Edge Botanical Half-Orb (>= 1024px Only) -->
+        <div id="corner-quarter-circle" aria-hidden="true" class="hidden lg:block pointer-events-none"></div>
+
+        <!-- Mobile Layered Botanical Organic Canvas (< 1024px Only — Clean Sage Stage With Rhythm Shapes Framing Cards) -->
+        <div aria-hidden="true" class="lg:hidden pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+            <!-- Shared Linear Gradient Synced to Active Dish Theme -->
+            <svg width="0" height="0" class="absolute">
+                <defs>
+                    <linearGradient id="mobile-dome-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" class="mobile-dome-stop-top" />
+                        <stop offset="100%" class="mobile-dome-stop-bot" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- 1. Soft Diagonal Tonal Sage Ribbon Sweeping Behind Upper-to-Mid Cards -->
+            <svg viewBox="0 0 390 380" preserveAspectRatio="none" class="absolute top-[9%] inset-x-0 w-full h-[380px]">
+                <path class="mobile-sage-ribbon" d="M 0,210 C 120,165 260,80 390,0 L 390,210 C 260,260 120,335 0,380 Z" />
+            </svg>
+
+            <!-- 2. Sculptural Mid-Right Botanical Arch Protruding Cleanly From Right Wall Behind Cards 2-4 -->
+            <svg viewBox="0 0 226 360" preserveAspectRatio="none" class="absolute top-[24%] right-0 w-[56%] h-[360px]">
+                <path d="M 226,0 C 142,14 28,74 22,180 C 16,286 124,344 226,360 Z" fill="url(#mobile-dome-grad)" />
+            </svg>
+
+            <!-- 3. Lower-Left Soft Botanical Contour Framing Cards 4-5 -->
+            <svg viewBox="0 0 202 230" preserveAspectRatio="none" class="absolute bottom-[5%] left-0 w-[52%] h-[230px]">
+                <path d="M 0,14 C 98,38 168,94 160,162 C 152,216 80,228 0,230 Z" fill="url(#mobile-dome-grad)" />
+            </svg>
+        </div>
+
+        <!-- MERGED MENU & EXPLORER MAIN 12-COLUMN GRID (Balanced Vertical Center Alignment) -->
+        <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-10 md:px-14 flex-1 flex items-center lg:py-2">
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- LEFT COLUMN: Mobile Interactive Expandable Dish Cards (<1024px) & Desktop Editorial List (lg+) -->
+                <div id="showcase-menu-col" class="relative lg:col-span-6 flex flex-col justify-center text-[#132117] lg:text-white z-20 max-w-[540px] lg:max-w-[500px] w-full mx-auto lg:mx-0">
+                    
+                    <div class="flex flex-wrap items-end justify-between gap-2.5 mb-4 lg:mb-3.5">
+                        <div>
+                            <p class="text-[11px] font-mono font-semibold uppercase tracking-[0.16em] text-[#0E6233] lg:text-white/80 mb-0.5" data-cms="menuCopy.homeEyebrow">
+                                Signature Menu
+                            </p>
+                            <h2 id="menu-explorer-heading" class="font-serif font-bold text-2xl sm:text-[28px] text-[#132117] lg:text-white tracking-tight leading-tight" data-cms="menuCopy.homeHeading">
+                                Taste &amp; Explore Every Bowl
+                            </h2>
+                        </div>
+
+                        <!-- Category Quick Filters (Populated Dynamically From CMS Categories) -->
+                        <div id="home-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5" role="group" aria-label="Filter featured dishes by category">
+                            <button type="button" class="menu-filter-btn active px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="all" aria-pressed="true">
+                                Top Picks (5)
+                            </button>
+                            <button type="button" class="menu-filter-btn px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="bowls" aria-pressed="false">
+                                Bowls
+                            </button>
+                            <button type="button" class="menu-filter-btn px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="desi" aria-pressed="false">
+                                Desi
+                            </button>
+                            <button type="button" class="menu-filter-btn px-3 min-h-[34px] sm:min-h-[30px] rounded-full text-[11px] font-mono shrink-0" data-category="wraps" aria-pressed="false">
+                                Wraps
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile & Tablet Interactive Expandable Card Stack (< 1024px Only) -->
+                    <div id="mobile-menu-cards" class="lg:hidden space-y-3.5">
+                        <!-- Dynamically rendered expandable dish cards via script.js -->
+                    </div>
+
+                    <!-- Desktop Accordion Menu List (>= 1024px Only) -->
+                    <div id="merged-menu-list" class="hidden lg:block space-y-2">
+                        <!-- Dynamically rendered accordion dish rows (max 5) -->
+                    </div>
+
+                    <!-- Primary Action to Dedicated Full Menu Page -->
+                    <div class="mt-5 lg:mt-4">
+                        <a href="menu.html"
+                           id="show-full-menu-btn"
+                           class="group w-full min-h-[46px] lg:min-h-[42px] px-6 rounded-full bg-[#B6DD42] hover:bg-[#C5E955] text-[#09381C] font-bold text-xs sm:text-[13px] shadow-[0_8px_22px_-6px_rgba(7,35,19,0.28)] hover:shadow-[0_12px_28px_-6px_rgba(182,221,66,0.45)] border border-[#09381C]/10 active:scale-[0.98] transition-[background-color,box-shadow,transform] duration-150 inline-flex items-center justify-center gap-2.5">
+                            <span data-cms="menuCopy.showFullMenuLabel">Show Full Menu</span>
+                            <span id="full-menu-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#09381C]/12 text-[#09381C] tabular-nums">8 Dishes</span>
+                            <i class="ph-bold ph-arrow-right text-sm group-hover:translate-x-1 transition-transform duration-150" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: Desktop Spinning Overhead Dish Stage (>= 1024px Only) -->
+                <div id="showcase-stage-col" class="hidden lg:flex lg:col-span-6 relative flex-col items-center justify-center pt-2 lg:pt-0">
+                    
+                    <div id="bowl-wrapper" class="touch-pan-y relative z-10 w-[250px] sm:w-[350px] md:w-[410px] lg:w-[465px] aspect-square transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.03] cursor-pointer group">
+                        
+                        <!-- Orbiting Photographic Ingredients Layer -->
+                        <div id="floating-fruits-container" aria-hidden="true" class="absolute inset-0 pointer-events-none z-20">
+                            <!-- Dynamically populated via script.js -->
+                        </div>
+
+                        <!-- Main Bowl Overhead View (Transform controlled cleanly by GSAP spin choreography) -->
+                        <img id="main-bowl-img" src="assets/menu/falafel_salad.png" alt="Falafel Salad" 
+                             class="w-full h-full object-contain filter drop-shadow-[0_26px_42px_rgba(19,33,23,0.24)]">
+                        
+                        <!-- Hover Add Tooltip Pill (Desktop Pointer Only) -->
+                        <div class="hidden lg:flex absolute -bottom-3 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-200 bg-[#132117]/95 backdrop-blur-md text-white text-xs font-bold py-1.5 px-4 rounded-full items-center gap-1.5 shadow-xl whitespace-nowrap pointer-events-none translate-y-1 group-hover:translate-y-0 tabular-nums">
+                            <i class="ph-bold ph-plus text-xs theme-highlight-icon" aria-hidden="true"></i>
+                            <span>Add to Cart (<span id="bowl-price">₹229</span>)</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage Readout + Mobile Interactive Controls (< 1024px Carousel Switcher & Tap Add CTA) -->
+                    <div class="relative z-20 mt-5 sm:mt-6 flex items-center justify-center gap-2 max-w-full">
+                        <button id="stage-prev-dish" type="button" aria-label="Previous dish" class="lg:hidden w-11 h-11 rounded-full bg-white/95 border border-[#132117]/12 text-[#132117] shadow-sm flex items-center justify-center active:scale-95 transition-transform shrink-0">
+                            <i class="ph-bold ph-caret-left text-base" aria-hidden="true"></i>
+                        </button>
+
+                        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-4 py-2 rounded-2xl sm:rounded-full bg-white/95 backdrop-blur-md border border-[#132117]/10 shadow-sm text-xs text-[#132117] tabular-nums min-w-0">
+                            <span id="stage-dish-name" class="font-serif font-bold text-xs sm:text-sm text-[#132117] whitespace-nowrap">Falafel Salad</span>
+                            <span class="w-1 h-1 rounded-full bg-[#132117]/30 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
+                            <span id="stage-dish-macros" class="font-mono text-[10.5px] sm:text-[11px] font-semibold theme-brand-text whitespace-nowrap">14g Protein · 360 kcal</span>
+                            <span class="w-1 h-1 rounded-full bg-[#132117]/30 shrink-0 hidden sm:inline-block" aria-hidden="true"></span>
+                            <span id="stage-dish-price" class="font-sans font-extrabold text-xs sm:text-sm text-[#132117] whitespace-nowrap">₹229</span>
+                        </div>
+
+                        <button id="stage-next-dish" type="button" aria-label="Next dish" class="lg:hidden w-11 h-11 rounded-full bg-white/95 border border-[#132117]/12 text-[#132117] shadow-sm flex items-center justify-center active:scale-95 transition-transform shrink-0">
+                            <i class="ph-bold ph-caret-right text-base" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="lg:hidden relative z-20 mt-3 flex items-center justify-center gap-2.5">
+                        <button id="mobile-stage-add-btn" type="button" class="px-5 min-h-[44px] rounded-full theme-brand-btn text-xs font-bold shadow-md active:scale-95 inline-flex items-center gap-2 tabular-nums">
+                            <i class="ph-bold ph-plus text-xs theme-highlight-icon" aria-hidden="true"></i>
+                            <span id="mobile-stage-add-label">Add Falafel Salad — ₹229</span>
+                        </button>
+                        <button id="mobile-stage-macros-btn" type="button" class="px-4 min-h-[44px] rounded-full bg-white/95 border border-[#132117]/12 text-[#132117] text-xs font-bold shadow-sm active:scale-95 inline-flex items-center gap-1.5">
+                            <i class="ph-bold ph-info text-xs theme-brand-text" aria-hidden="true"></i>
+                            <span>Macros</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================================
+         SECTION 5: VERIFIED PATRON REVIEWS (Dish-Synced Pastel Ground + Complementary Card Accents)
+         ========================================================================= -->
+    <section id="reviews" class="scroll-mt-16 relative -mt-px w-full pt-10 sm:pt-14 lg:pt-20 pb-20 sm:pb-24 lg:pb-28 px-5 sm:px-10 md:px-14 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-2xl mx-auto mb-9 sm:mb-14">
+                <span id="reviews-badge" class="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] border px-3.5 py-1 rounded-full inline-block mb-3" data-cms="reviews.badge">
+                    COMMUNITY LOVE
+                </span>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-[#132117] tracking-tight" data-cms="reviews.heading">
+                    Loved by 12,000+ Clean Eaters
+                </h2>
+                <p class="text-[#132117]/75 text-sm sm:text-base mt-2 max-w-[48ch] mx-auto" data-cms="reviews.subheading">
+                    Daily reviews from sports nutritionists, endurance runners, and busy professionals.
+                </p>
+            </div>
+
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                
+                <div class="review-card rounded-[24px] p-6 sm:p-8 border flex flex-col justify-between">
+                    <div>
+                        <div class="review-stars flex gap-1 text-sm mb-4" aria-label="5 out of 5 stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-[#132117]/80 text-sm sm:text-[15px] leading-relaxed mb-6">
+                            "The 25gm Gut Friendly Paneer Bowl and Mexican Salad completely transformed my afternoon energy — zero bloating and actual whole-food nutrition."
+                        </p>
+                    </div>
+                    <div class="review-divider flex items-center gap-3 pt-4 border-t">
+                        <div class="review-avatar w-10 h-10 rounded-full font-extrabold text-sm flex items-center justify-center shrink-0">AS</div>
+                        <div>
+                            <p class="text-xs font-bold text-[#132117]">Dr. Ananya Sharma</p>
+                            <p class="text-[11px] text-[#556358]">Sports Nutritionist &amp; Triathlete</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card rounded-[24px] p-6 sm:p-8 border flex flex-col justify-between">
+                    <div>
+                        <div class="review-stars flex gap-1 text-sm mb-4" aria-label="5 out of 5 stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-[#132117]/80 text-sm sm:text-[15px] leading-relaxed mb-6">
+                            "Finding takeaway cooked strictly without refined seed oils used to be impossible. Their Ragi Frankie and Protein Dhokla are genuinely artisan level."
+                        </p>
+                    </div>
+                    <div class="review-divider flex items-center gap-3 pt-4 border-t">
+                        <div class="review-avatar w-10 h-10 rounded-full font-extrabold text-sm flex items-center justify-center shrink-0">VM</div>
+                        <div>
+                            <p class="text-xs font-bold text-[#132117]">Vikram Malhotra</p>
+                            <p class="text-[11px] text-[#556358]">Marathon Runner, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card rounded-[24px] p-6 sm:p-8 border flex flex-col justify-between">
+                    <div>
+                        <div class="review-stars flex gap-1 text-sm mb-4" aria-label="5 out of 5 stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-[#132117]/80 text-sm sm:text-[15px] leading-relaxed mb-6">
+                            "The Choco Smoothie Bowl tastes like dark chocolate dessert while packing 15g protein and potassium. My favorite post-practice ritual."
+                        </p>
+                    </div>
+                    <div class="review-divider flex items-center gap-3 pt-4 border-t">
+                        <div class="review-avatar w-10 h-10 rounded-full font-extrabold text-sm flex items-center justify-center shrink-0">PN</div>
+                        <div>
+                            <p class="text-xs font-bold text-[#132117]">Priya Nair</p>
+                            <p class="text-[11px] text-[#556358]">Yoga Instructor, Bangalore</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Botanical Wave Flowing Into Dark Dish-Synced Footer -->
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-px left-0 right-0 z-[8] w-full overflow-hidden leading-none">
+            <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-7 sm:h-11">
+                <path id="reviews-footer-wave-path" d="M0,48 L1440,48 L1440,18 C 1080,50 420,2 0,34 Z" fill="#072313"/>
+            </svg>
+        </div>
+    </section>
+    </main>
+
+
+    <!-- =========================================================================
+         SECTION 6: FOOTER
+         ========================================================================= -->
+    <footer id="footer" class="relative -mt-px w-full text-white py-12 sm:py-16 px-5 sm:px-10 md:px-14 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pb-10 sm:pb-12 border-b border-white/10">
+                
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full border border-white/75 flex items-center justify-center p-1.5 shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-white">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                            </svg>
+                        </div>
+                        <span class="font-sans font-extrabold text-xl tracking-tight text-white" data-cms="site.brandName">Happy Tummy</span>
+                    </div>
+                    <p class="text-white/75 text-xs sm:text-sm leading-relaxed max-w-[38ch] mb-6" data-cms="site.footerDescription">
+                        Fresh, clean nutrition delivered warm from our cloud kitchen. 100% Cold-Pressed Oils, Prebiotic Ferments, Zero Refined Sugars.
+                    </p>
+                    <div class="flex items-center gap-3 text-emerald-200">
+                        <a id="social-instagram" href="#footer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors duration-150">
+                            <i class="ph-bold ph-instagram-logo text-lg"></i>
+                        </a>
+                        <a id="social-twitter" href="#footer" aria-label="Twitter" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors duration-150">
+                            <i class="ph-bold ph-twitter-logo text-lg"></i>
+                        </a>
+                        <a id="social-whatsapp" href="#footer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors duration-150">
+                            <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-sans font-bold text-xs uppercase tracking-[0.14em] text-white/90 mb-4">Kitchen Operating Hours</h4>
+                    <ul class="text-xs sm:text-sm text-white/75 space-y-2.5 tabular-nums">
+                        <li class="flex justify-between">
+                            <span data-cms="timingsAndDelivery.weekdayLabel">Monday – Friday</span>
+                            <span class="font-semibold text-white" data-cms="timingsAndDelivery.weekdayHours">8:00 AM – 10:30 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span data-cms="timingsAndDelivery.weekendLabel">Saturday – Sunday</span>
+                            <span class="font-semibold text-white" data-cms="timingsAndDelivery.weekendHours">8:30 AM – 11:00 PM</span>
+                        </li>
+                        <li class="pt-2 theme-highlight-text font-semibold flex items-center gap-1.5">
+                            <i class="ph-bold ph-clock"></i> <span data-cms="timingsAndDelivery.expressBannerText">Express 35-min delivery active</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-sans font-bold text-xs uppercase tracking-[0.14em] text-white/90 mb-4">Quick Links &amp; Help</h4>
+                    <ul class="text-xs sm:text-sm text-white/80 space-y-2">
+                        <li><a href="menu.html" class="hover:text-white transition-colors duration-150">Full Signature Menu (8 Dishes)</a></li>
+                        <li><a href="policies.html#faqs" class="hover:text-white transition-colors duration-150">FAQs &amp; Express Delivery</a></li>
+                        <li><a href="policies.html#refunds" class="hover:text-white transition-colors duration-150">Refunds &amp; Cancellations</a></li>
+                        <li><a href="policies.html#contact" class="hover:text-white transition-colors duration-150">Contact Kitchen Desk</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-7 sm:pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/65 gap-4 text-center sm:text-left">
+                <p data-cms="site.copyrightText">© 2026 Happy Tummy Inc. All culinary rights reserved.</p>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                    <a href="policies.html#privacy" class="hover:text-white transition-colors duration-150 py-1">Privacy Policy</a>
+                    <a href="policies.html#terms" class="hover:text-white transition-colors duration-150 py-1">Terms of Service</a>
+                    <a href="policies.html#refunds" class="hover:text-white transition-colors duration-150 py-1">Refund Policy</a>
+                    <a href="policies.html#terms" class="hover:text-white transition-colors duration-150 py-1">Nutritional &amp; Allergens</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Bottom Dock (< 768px Only) -->
+    <div id="mobile-bottom-dock" class="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none flex justify-center">
+        <nav aria-label="Mobile bottom navigation" class="w-full max-w-md bg-[#0B361B]/95 backdrop-blur-md rounded-full p-1.5 shadow-[0_12px_32px_rgba(7,35,19,0.34)] border border-white/10 grid grid-cols-4 gap-0.5 pointer-events-auto">
+            <a href="#hero" class="dock-nav-item is-active flex flex-col items-center justify-center py-1 rounded-full text-white transition-colors" aria-current="page">
+                <span class="dock-icon-pill bg-[#B6DD42] text-[#09381C] px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-house text-[17px]" aria-hidden="true"></i>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none text-[#C8E858]">Home</span>
+            </a>
+            <a href="menu.html" class="dock-nav-item flex flex-col items-center justify-center py-1 rounded-full text-white/80 hover:text-white transition-colors">
+                <span class="dock-icon-pill px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-book-open text-[17px]" aria-hidden="true"></i>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none">Menu</span>
+            </a>
+            <a href="policies.html#faqs" class="dock-nav-item flex flex-col items-center justify-center py-1 rounded-full text-white/80 hover:text-white transition-colors">
+                <span class="dock-icon-pill px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-question text-[17px]" aria-hidden="true"></i>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none">FAQs</span>
+            </a>
+            <button id="dock-cart-btn" type="button" aria-label="Open Cart" aria-expanded="false" aria-controls="cart-drawer" class="dock-nav-item flex flex-col items-center justify-center py-1 rounded-full text-white/85 hover:text-white transition-colors">
+                <span class="dock-icon-pill relative px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-shopping-bag text-[17px]" aria-hidden="true"></i>
+                    <span class="cart-badge-count tabular-nums absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#B6DD42] text-[#09381C] text-[9.5px] font-extrabold flex items-center justify-center shadow-sm">1</span>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none">Cart</span>
+            </button>
+        </nav>
+    </div>
+
+
+    <!-- =========================================================================
+         INTERACTIVE SLIDE-OVER CART DRAWER (Consistent Dynamic Delivery Math)
+         ========================================================================= -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-[#132117]/60 backdrop-blur-sm opacity-0 pointer-events-none"></div>
+    <div id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-heading" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full flex flex-col">
+        
+        <div class="p-4 sm:p-6 pt-[max(1rem,env(safe-area-inset-top))] border-b border-[#132117]/10 flex items-center justify-between bg-[#F7F9F4]">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-bold ph-shopping-bag text-xl text-[#0E6233]" aria-hidden="true"></i>
+                <h3 id="cart-drawer-heading" class="font-sans font-extrabold text-lg sm:text-xl text-[#132117]">Your Fresh Order</h3>
+                <span id="cart-drawer-badge" class="tabular-nums bg-[#0E6233] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
+            </div>
+            <button id="close-cart-drawer" aria-label="Close Cart" class="w-11 h-11 rounded-full bg-white border border-[#132117]/10 hover:bg-[#EAF3EB] flex items-center justify-center text-[#132117] transition-colors duration-150 active:scale-95">
+                <i class="ph-bold ph-x text-base"></i>
+            </button>
+        </div>
+
+        <!-- Free Delivery Threshold Bar -->
+        <div class="px-4 sm:px-6 py-3 bg-[#EAF3EB] border-b border-[#c6dfcb] flex flex-col gap-2">
+            <div class="flex justify-between items-center text-xs font-bold text-[#0E6233]">
+                <span id="free-delivery-text" class="inline-flex items-center gap-1.5">
+                    <i class="ph-bold ph-truck"></i> Add ₹150 more for FREE Delivery
+                </span>
+                <span id="free-delivery-status" class="tabular-nums font-mono">62%</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#c6dfcb] rounded-full overflow-hidden">
+                <div id="free-delivery-progress" class="h-full bg-[#0E6233] rounded-full transition-[width] duration-300 ease-out" style="width: 62%;"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items List or Order Success Banner -->
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 sm:space-y-4">
+            <!-- Dynamically populated via script.js -->
+        </div>
+
+        <!-- Checkout Totals (Consistent Delivery Charge Calculation!) -->
+        <div class="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#132117]/10 bg-[#F7F9F4] space-y-2.5 sm:space-y-3 tabular-nums">
+            <div class="flex justify-between text-sm text-[#132117]/75">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="font-semibold text-[#132117]">₹249</span>
+            </div>
+            <div class="flex justify-between text-sm text-[#132117]/75">
+                <span>Delivery (Express 35m)</span>
+                <span id="cart-delivery" class="font-semibold text-[#132117]">₹39</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-[#132117] pt-2.5 border-t border-[#132117]/10">
+                <span>Total Amount</span>
+                <span id="cart-total" class="text-xl text-[#0E6233]">₹288</span>
+            </div>
+
+            <button id="checkout-btn" class="w-full mt-2 min-h-[48px] py-3.5 rounded-2xl bg-[#0E6233] hover:bg-[#094524] text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg active:scale-[0.98] transition-[background-color,box-shadow,transform] duration-150 flex items-center justify-center gap-2">
+                <span>Proceed to Checkout</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================================
+         DISH DETAIL MODAL (Synced to MENU_ITEMS[0] Initial Values)
+         ========================================================================= -->
+    <div id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="modal-item-name" class="fixed inset-0 z-50 bg-[#132117]/60 backdrop-blur-sm opacity-0 pointer-events-none flex items-center justify-center p-3.5 sm:p-6">
+        <div id="menu-modal-container" class="bg-white rounded-[24px] max-w-2xl w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 shadow-2xl relative transform scale-95">
+            <div class="flex items-center justify-between pb-3.5 sm:pb-4 border-b border-[#132117]/10 mb-4 sm:mb-6">
+                <div>
+                    <span id="modal-item-tag" class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0E6233] bg-[#EAF3EB] px-2.5 py-1 rounded-md">
+                        SIGNATURE BOWL
+                    </span>
+                    <h3 id="modal-item-name" class="font-serif font-bold text-xl sm:text-3xl text-[#132117] tracking-tight mt-1.5">Mexican Salad</h3>
+                </div>
+                <button id="close-menu-modal" aria-label="Close Modal" class="w-11 h-11 rounded-full bg-[#F2F6EE] hover:bg-[#EAF3EB] flex items-center justify-center text-[#132117] transition-colors duration-150 shrink-0">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+                <div class="w-full h-44 sm:h-60 rounded-2xl overflow-hidden bg-[#F7F9F4] flex items-center justify-center p-3 sm:p-4">
+                    <img id="modal-item-img" src="assets/menu/mexican_salad.png" alt="Mexican Salad" class="max-h-full object-contain filter drop-shadow-xl">
+                </div>
+
+                <p id="modal-item-desc" class="text-sm text-[#132117]/80 leading-relaxed font-body">
+                    Crisp garden greens, creamy avocado, charred sweet corn, black beans, pico de gallo, tortilla crisps &amp; lime-cilantro dressing.
+                </p>
+
+                <!-- Macro Badges Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center tabular-nums">
+                    <div class="bg-[#F7F9F4] rounded-xl p-3 border border-[#132117]/10">
+                        <span class="block text-xs text-[#556358] font-medium">Calories</span>
+                        <span id="modal-calories" class="font-mono font-bold text-[#132117] text-sm">320 kcal</span>
+                    </div>
+                    <div class="bg-[#F7F9F4] rounded-xl p-3 border border-[#132117]/10">
+                        <span class="block text-xs text-[#556358] font-medium">Protein</span>
+                        <span id="modal-protein" class="font-mono font-bold text-[#0E6233] text-sm">12g</span>
+                    </div>
+                    <div class="bg-[#F7F9F4] rounded-xl p-3 border border-[#132117]/10">
+                        <span class="block text-xs text-[#556358] font-medium">Fats (Clean)</span>
+                        <span id="modal-fats" class="font-mono font-bold text-[#132117] text-sm">9g</span>
+                    </div>
+                    <div class="bg-[#F7F9F4] rounded-xl p-3 border border-[#132117]/10">
+                        <span class="block text-xs text-[#556358] font-medium">Fiber</span>
+                        <span id="modal-fiber" class="font-mono font-bold text-[#132117] text-sm">8g</span>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-[#EAF3EB] border border-[#c6dfcb] flex items-center gap-3 text-xs text-[#0E6233] font-semibold">
+                    <i class="ph-fill ph-shield-check text-xl text-[#0E6233] shrink-0"></i>
+                    <span>Cooked strictly with 100% cold-pressed oils. Zero refined sugar. No chemical preservatives.</span>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-[#132117]/10 tabular-nums">
+                    <div class="flex flex-col">
+                        <span class="text-xs text-[#556358]">Price</span>
+                        <span id="modal-price" class="text-2xl font-extrabold text-[#132117]">₹249</span>
+                    </div>
+                    <button id="modal-add-btn" class="px-8 min-h-[44px] py-3 rounded-full bg-[#0E6233] hover:bg-[#094524] text-white font-bold text-sm shadow-md hover:shadow-lg active:scale-95 transition-[background-color,box-shadow,transform] duration-150 flex items-center gap-2">
+                        <i class="ph-bold ph-plus"></i>
+                        <span>Add to Order</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================================
+         TOAST NOTIFICATION
+         ========================================================================= -->
+    <div id="cart-toast" class="fixed left-4 right-4 sm:left-auto sm:right-8 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] sm:bottom-8 z-50 bg-[#132117] text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl border border-white/10 flex items-center justify-between sm:justify-start gap-3.5 transform translate-y-16 opacity-0 pointer-events-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#84CC16]/20 text-[#a3e635] flex items-center justify-center shrink-0">
+                <i class="ph-fill ph-check-circle text-xl"></i>
+            </div>
+            <div class="text-xs min-w-0">
+                <p class="font-bold text-white">Added to Your Order</p>
+                <p class="text-white/75 truncate" id="toast-flavor">Falafel Salad</p>
+            </div>
+        </div>
+        <button id="toast-view-cart" class="ml-2 text-xs font-bold text-[#a3e635] hover:text-white underline underline-offset-2 min-h-[36px] px-1 shrink-0">
+            View Cart
+        </button>
+    </div>
+
+    <!-- Core Script -->
+    <script src="script.js?v=hd50"></script>
+</body>
+</html>

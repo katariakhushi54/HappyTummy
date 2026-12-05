@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Policies, FAQs &amp; Support — Happy Tummy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP + ScrollTrigger (shared engine compatibility) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        body: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f2f7ef',
+                            100: '#eaf3eb',
+                            200: '#c6dfcb',
+                            500: '#16a34a',
+                            700: '#15803d',
+                            800: '#0e6233',
+                            900: '#094524',
+                            950: '#072313',
+                        },
+                        ink: '#132117',
+                        muted: '#556358'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=hd36">
+</head>
+<body class="antialiased overflow-x-clip text-[#132117] bg-[#F7F9F4] font-sans selection:bg-[#EAF3EB] selection:text-[#0E6233] min-h-screen flex flex-col">
+
+    <!-- Persistent Navigation Header -->
+    <header id="menu-page-header" class="sticky top-0 left-0 right-0 z-40 bg-[#F7F9F4]/95 backdrop-blur-md border-b border-[#132117]/10 pt-[max(0.625rem,env(safe-area-inset-top))] pb-3 px-4 sm:px-10">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+            <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <div class="w-8 h-8 rounded-full bg-[#0E6233] text-white flex items-center justify-center p-1.5 shrink-0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </div>
+                <span class="font-sans font-extrabold text-base sm:text-lg text-[#0E6233] tracking-tight whitespace-nowrap" data-cms="site.brandName">Happy Tummy</span>
+            </a>
+
+            <nav aria-label="Policies page navigation" class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#132117]">
+                <a href="index.html" class="hover:text-[#0E6233] transition-colors flex items-center gap-1.5">
+                    <i class="ph-bold ph-arrow-left text-xs" aria-hidden="true"></i>
+                    <span>Home</span>
+                </a>
+                <a href="index.html#philosophy" class="hover:text-[#0E6233] transition-colors">Standards</a>
+                <a href="menu.html" class="hover:text-[#0E6233] transition-colors flex items-center gap-1.5">
+                    <i class="ph-bold ph-fork-knife text-sm text-[#0E6233]" aria-hidden="true"></i> Full Menu (8)
+                </a>
+                <span class="text-[#0E6233] font-bold" aria-current="page">FAQs &amp; Policies</span>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="hero-cart-btn" type="button" aria-expanded="false" aria-controls="cart-drawer" class="relative hidden md:flex items-center gap-2 px-3.5 sm:px-4 min-h-[40px] rounded-full bg-[#0E6233] hover:bg-[#094524] text-white text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition-[background-color,transform] shrink-0">
+                    <i class="ph-bold ph-shopping-bag text-base" aria-hidden="true"></i>
+                    <span>Cart</span>
+                    <span class="cart-badge-count tabular-nums bg-white text-[#0E6233] text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">1</span>
+                </button>
+                <button id="mobile-nav-open" type="button" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center bg-[#EAF3EB] border border-[#C6DFCB] text-[#0E6233] active:scale-95 transition-[background-color,transform] duration-150">
+                    <i class="ph-bold ph-list text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Leafli-Inspired Deep Forest Green Side Panel (< 768px) -->
+    <div id="mobile-nav-overlay" class="fixed inset-0 z-50 bg-[#132117]/65 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"></div>
+    <aside id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" class="fixed top-0 right-0 bottom-0 z-50 w-[88vw] max-w-[345px] bg-gradient-to-b from-[#0E4A26] to-[#082E17] text-white shadow-2xl transform translate-x-full flex flex-col justify-between p-6 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] md:hidden overflow-y-auto">
+        <div>
+            <!-- Top Brand + Circular Close Button -->
+            <div class="flex items-center justify-between mb-8">
+                <a href="index.html" class="mobile-nav-link flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-[#B6DD42] text-[#09381C] flex items-center justify-center p-1.5 shrink-0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                    </div>
+                    <span class="font-serif italic font-bold text-xl tracking-tight text-[#B6DD42]" data-cms="site.brandName">Happy Tummy</span>
+                </a>
+                <button id="mobile-nav-close" type="button" aria-label="Close Navigation Menu" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 text-white flex items-center justify-center active:scale-95 transition-colors">
+                    <i class="ph-bold ph-x text-base" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- Editorial Serif Primary Links -->
+            <nav aria-label="Primary drawer navigation" class="flex flex-col space-y-2.5 mb-7 pb-6 border-b border-white/15">
+                <a href="menu.html" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Full Menu</a>
+                <a href="index.html#philosophy" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Our Standards</a>
+                <a href="index.html#reviews" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-white hover:text-[#B6DD42] transition-colors">Reviews</a>
+                <a href="policies.html#faqs" class="mobile-nav-link font-serif font-bold text-[30px] leading-[1.2] text-[#B6DD42]">Kitchen Docs</a>
+            </nav>
+
+            <!-- Highlighted Kitchen Callout Card -->
+            <a href="menu.html" class="mobile-nav-link flex items-center gap-3.5 rounded-2xl bg-[#B6DD42] hover:bg-[#C5E955] text-[#09381C] px-4 py-3.5 shadow-lg mb-3.5 transition-colors">
+                <div class="w-9 h-9 rounded-full bg-[#09381C]/12 flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-bowl-food text-lg" aria-hidden="true"></i>
+                </div>
+                <div class="min-w-0">
+                    <span class="block font-sans font-extrabold text-[13.5px] leading-tight">Order Fresh Bowls</span>
+                    <span class="block text-[11px] font-medium text-[#09381C]/80 mt-0.5" data-cms="timingsAndDelivery.expressShortText">35-min express · Free above ₹399</span>
+                </div>
+            </a>
+
+            <!-- 2x2 Frosted Policy & Help Documentation Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="#faqs" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">FAQs</a>
+                <a href="#refunds" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">Refunds</a>
+                <a href="#terms" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">Terms &amp; Allergens</a>
+                <a href="#contact" class="mobile-nav-link rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 transition-colors">Contact</a>
+                <a href="#privacy" class="mobile-nav-link col-span-2 rounded-xl bg-white/10 hover:bg-white/16 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-white/95 flex items-center justify-between transition-colors">
+                    <span>Privacy &amp; Data Protection Policy</span>
+                    <i class="ph-bold ph-shield-check text-sm text-[#B6DD42]" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+
+        <p class="font-serif italic text-[17px] text-[#C8E858] mt-8 pt-4" data-cms="site.tagline">
+            Honest ingredients. Happy tummies.
+        </p>
+    </aside>
+
+    <main class="flex-1 flex flex-col">
+        <!-- Emerald Botanical Banner -->
+        <section class="relative bg-[#0E6233] text-white pt-8 sm:pt-12 pb-14 sm:pb-16 px-4 sm:px-10 overflow-hidden">
+            <div class="max-w-5xl mx-auto relative z-10">
+                <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85 hover:text-white bg-white/12 hover:bg-white/20 border border-white/15 px-3.5 py-1.5 rounded-full mb-4 sm:mb-5 transition-colors">
+                    <i class="ph-bold ph-arrow-left text-xs" aria-hidden="true"></i>
+                    <span>Back to Home</span>
+                </a>
+
+                <span class="text-[11px] font-mono font-semibold uppercase tracking-[0.18em] text-[#D9F99D] block mb-2" data-cms="docs.pageEyebrow">
+                    TRANSPARENT CLOUD KITCHEN POLICIES &amp; SUPPORT
+                </span>
+                <h1 class="font-serif font-bold text-3xl sm:text-5xl tracking-tight leading-[1.08] mb-3" data-cms="docs.pageHeading">
+                    FAQs, Refunds &amp; Kitchen Care
+                </h1>
+                <p class="text-white/80 text-sm sm:text-base max-w-[58ch] leading-relaxed" data-cms="docs.pageSubtitle">
+                    Everything you need to know about our cold-pressed oils, fresh-prepped delivery guarantees, allergen handling, instant refund rules, and direct kitchen helpline.
+                </p>
+            </div>
+
+            <!-- Organic Bottom Slope -->
+            <div aria-hidden="true" class="pointer-events-none absolute -bottom-px inset-x-0 w-full leading-none">
+                <svg viewBox="0 0 1440 48" preserveAspectRatio="none" class="w-full h-8 sm:h-11">
+                    <path d="M0,48 L1440,48 L1440,12 C 1060,48 420,2 0,34 Z" fill="#F7F9F4" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Sticky Quick Jump Policy Bar -->
+        <div id="policy-sentinel" class="h-px w-full pointer-events-none" aria-hidden="true"></div>
+        <div id="full-menu-toolbar" style="top: var(--menu-header-h, 61px);" class="sticky z-30 bg-[#F7F9F4]/95 backdrop-blur-md border-b border-[#132117]/8 py-3 px-4 sm:px-10 transition-shadow duration-200">
+            <div class="max-w-5xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <a href="#faqs" class="full-menu-filter-btn active px-3.5 sm:px-4 min-h-[36px] rounded-full text-xs font-mono shrink-0 inline-flex items-center">FAQs</a>
+                <a href="#refunds" class="full-menu-filter-btn px-3.5 sm:px-4 min-h-[36px] rounded-full text-xs font-mono shrink-0 inline-flex items-center">Refunds &amp; Cancels</a>
+                <a href="#terms" class="full-menu-filter-btn px-3.5 sm:px-4 min-h-[36px] rounded-full text-xs font-mono shrink-0 inline-flex items-center">Terms &amp; Allergens</a>
+                <a href="#privacy" class="full-menu-filter-btn px-3.5 sm:px-4 min-h-[36px] rounded-full text-xs font-mono shrink-0 inline-flex items-center">Privacy</a>
+                <a href="#contact" class="full-menu-filter-btn px-3.5 sm:px-4 min-h-[36px] rounded-full text-xs font-mono shrink-0 inline-flex items-center">Contact</a>
+            </div>
+        </div>
+
+        <!-- Documentation Content Stack -->
+        <div class="max-w-5xl mx-auto w-full px-4 sm:px-10 py-8 sm:py-12 space-y-10 sm:space-y-14">
+
+            <!-- 1. FAQs -->
+            <section id="faqs" class="scroll-mt-32">
+                <div class="mb-5">
+                    <span class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0E6233]" data-cms="docs.faqsEyebrow">01 · FREQUENTLY ASKED QUESTIONS</span>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#132117] mt-1" data-cms="docs.faqsHeading">Common Kitchen &amp; Delivery Questions</h2>
+                </div>
+
+                <div class="space-y-3" id="policy-faq-list">
+                    <article class="policy-faq-item bg-white rounded-2xl border border-[#132117]/10 overflow-hidden shadow-sm">
+                        <button type="button" class="policy-faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#132117]" aria-expanded="true">
+                            <span>Are your meals genuinely cooked without refined seed oils or sugar?</span>
+                            <i class="ph-bold ph-caret-down text-[#0E6233] transition-transform duration-200 rotate-180 shrink-0" aria-hidden="true"></i>
+                        </button>
+                        <div class="policy-faq-panel px-5 pb-4 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                            Yes. Every bowl, paratha, and wrap is prepared in 100% wood-pressed mustard, sesame, or extra virgin olive oil. Sweet dishes like our Choco Smoothie Bowl are sweetened purely with ripe bananas, Medjool dates, raw cacao, and cold-dripped honey — zero refined cane sugar or industrial syrups enter our kitchen.
+                        </div>
+                    </article>
+
+                    <article class="policy-faq-item bg-white rounded-2xl border border-[#132117]/10 overflow-hidden shadow-sm">
+                        <button type="button" class="policy-faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#132117]" aria-expanded="false">
+                            <span>What does 35-min Express Delivery cost, and when is it free?</span>
+                            <i class="ph-bold ph-caret-down text-[#0E6233] transition-transform duration-200 shrink-0" aria-hidden="true"></i>
+                        </button>
+                        <div class="policy-faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                            Delivery is a flat ₹39 for orders under ₹399, and becomes automatically <strong class="text-[#0E6233]">FREE for every order of ₹399 or above</strong>. All dispatches go out directly from our chilled/warm cloud kitchen counters inside leak-proof, rigid food-grade packaging.
+                        </div>
+                    </article>
+
+                    <article class="policy-faq-item bg-white rounded-2xl border border-[#132117]/10 overflow-hidden shadow-sm">
+                        <button type="button" class="policy-faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#132117]" aria-expanded="false">
+                            <span>Which dishes are naturally gluten-free or plant-forward?</span>
+                            <i class="ph-bold ph-caret-down text-[#0E6233] transition-transform duration-200 shrink-0" aria-hidden="true"></i>
+                        </button>
+                        <div class="policy-faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                            Falafel Salad and Mexican Salad are 100% plant-forward and wheat-free. Chilla Wrap is crafted from fermented moong dal batter (wheat-free), and Ragi Frankie uses finger millet (ragi). Because we also bake multigrain wheat parathas in the kitchen, trace gluten exposure can occur for strict celiac allergies.
+                        </div>
+                    </article>
+
+                    <article class="policy-faq-item bg-white rounded-2xl border border-[#132117]/10 overflow-hidden shadow-sm">
+                        <button type="button" class="policy-faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#132117]" aria-expanded="false">
+                            <span>How do dressings, probiotic raita, and crispy toppings stay fresh?</span>
+                            <i class="ph-bold ph-caret-down text-[#0E6233] transition-transform duration-200 shrink-0" aria-hidden="true"></i>
+                        </button>
+                        <div class="policy-faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                            Tahini drizzle, lime-cilantro dressing, mint chutney, tortilla crisps, and cool probiotic herb raita are sealed in separate tamper-evident cups so crunchy greens and falafels never turn soggy during transit.
+                        </div>
+                    </article>
+
+                    <article class="policy-faq-item bg-white rounded-2xl border border-[#132117]/10 overflow-hidden shadow-sm">
+                        <button type="button" class="policy-faq-trigger w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#132117]" aria-expanded="false">
+                            <span>How are macro counts (protein, fiber, calories) calculated?</span>
+                            <i class="ph-bold ph-caret-down text-[#0E6233] transition-transform duration-200 shrink-0" aria-hidden="true"></i>
+                        </button>
+                        <div class="policy-faq-panel hidden px-5 pb-4 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                            Every dish portion is standardized across weighed ingredients (fresh paneer, sprouted grains, soaked moong dal, wood-pressed oils) so calories, protein, fats, and fiber values remain consistent across orders.
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 2. Refunds & Cancellations -->
+            <section id="refunds" class="scroll-mt-32 bg-white rounded-[24px] p-6 sm:p-8 border border-[#132117]/10 shadow-sm">
+                <span class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0E6233]" data-cms="docs.refundsEyebrow">02 · REFUNDS &amp; CANCELLATIONS</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#132117] mt-1 mb-5" data-cms="docs.refundsHeading">Fair, Clear Refund Policy</h2>
+
+                <div id="refunds-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                    <div class="bg-[#F7F9F4] rounded-2xl p-4 sm:p-5 border border-[#132117]/8">
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-[#132117] mb-1.5 flex items-center gap-2">
+                            <i class="ph-bold ph-check-circle text-[#0E6233]" aria-hidden="true"></i>
+                            Before Kitchen Prep Begins
+                        </h3>
+                        <p>Need to change or cancel your order? Contact kitchen support before preparation begins on your ticket for an immediate <strong>100% full refund</strong> with zero cancellation fees.</p>
+                    </div>
+
+                    <div class="bg-[#F7F9F4] rounded-2xl p-4 sm:p-5 border border-[#132117]/8">
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-[#132117] mb-1.5 flex items-center gap-2">
+                            <i class="ph-bold ph-fire text-[#0E6233]" aria-hidden="true"></i>
+                            After Fresh Prep Starts
+                        </h3>
+                        <p>Because every bowl and wrap is freshly cooked to order and perishable food cannot be resold, orders cannot be cancelled once kitchen preparation begins unless an error occurs from our kitchen.</p>
+                    </div>
+
+                    <div class="bg-[#F7F9F4] rounded-2xl p-4 sm:p-5 border border-[#132117]/8">
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-[#132117] mb-1.5 flex items-center gap-2">
+                            <i class="ph-bold ph-camera text-[#0E6233]" aria-hidden="true"></i>
+                            Missing Items or Quality Guarantee
+                        </h3>
+                        <p>If an item is missing, spilled in transit, or doesn’t meet Happy Tummy freshness standards, send your Order ID and a quick photo within <strong>2 hours of delivery</strong> for an instant fresh replacement or refund.</p>
+                    </div>
+
+                    <div class="bg-[#F7F9F4] rounded-2xl p-4 sm:p-5 border border-[#132117]/8">
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-[#132117] mb-1.5 flex items-center gap-2">
+                            <i class="ph-bold ph-clock-counter-clockwise text-[#0E6233]" aria-hidden="true"></i>
+                            Refund Processing Timeline
+                        </h3>
+                        <p>Approved UPI, card, or wallet refunds reverse automatically to your original payment source within <strong>5–7 working days</strong>. Cash-on-delivery adjustments are refunded directly via UPI within 24 hours.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Terms of Service & Allergens -->
+            <section id="terms" class="scroll-mt-32 bg-white rounded-[24px] p-6 sm:p-8 border border-[#132117]/10 shadow-sm">
+                <span class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0E6233]" data-cms="docs.termsEyebrow">03 · TERMS OF SERVICE &amp; FOOD SAFETY</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#132117] mt-1 mb-4" data-cms="docs.termsHeading">Ordering Terms, Allergens &amp; Nutritional Notes</h2>
+
+                <div class="space-y-4 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                    <p><strong class="text-[#132117]">Pricing &amp; Fulfillment:</strong> <span data-cms="docs.termsPricingText">All menu prices are displayed in Indian Rupees (INR). Orders below ₹399 carry a ₹39 express dispatch fee; orders of ₹399+ qualify automatically for free express delivery during active kitchen hours. Orders are confirmed once accepted by the kitchen queue.</span></p>
+
+                    <div class="bg-[#EAF3EB]/65 border border-[#0E6233]/15 rounded-2xl p-4 sm:p-5">
+                        <h3 class="font-bold text-sm text-[#0E6233] mb-1.5 flex items-center gap-2">
+                            <i class="ph-bold ph-warning-circle text-base" aria-hidden="true"></i>
+                            <span data-cms="docs.allergenHeading">Allergen &amp; Cross-Contact Disclosure</span>
+                        </h3>
+                        <p class="text-[#132117]/80" data-cms="docs.allergenText">Our cloud kitchen handles sesame (tahini), fresh dairy paneer &amp; curd, mustard seeds, gluten/multigrain wheat, peanuts/tree nuts, and legumes in shared culinary prep zones. Macro numbers (protein, calories, fats, fiber) represent careful standardized recipes and may vary within standard fresh-produce ranges. Please alert support prior to ordering if you have a severe allergy.</p>
+                    </div>
+
+                    <p><strong class="text-[#132117]">Liability &amp; Jurisdiction:</strong> <span data-cms="docs.termsLiabilityText">Happy Tummy’s liability for any order-related claim is strictly limited to the amount paid for that specific order. These terms are governed by the laws of India.</span></p>
+                </div>
+            </section>
+
+            <!-- 4. Privacy Policy -->
+            <section id="privacy" class="scroll-mt-32 bg-white rounded-[24px] p-6 sm:p-8 border border-[#132117]/10 shadow-sm">
+                <span class="text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-[#0E6233]" data-cms="docs.privacyEyebrow">04 · PRIVACY &amp; DATA CARE</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#132117] mt-1 mb-4" data-cms="docs.privacyHeading">Privacy Policy</h2>
+
+                <div class="space-y-3 text-xs sm:text-sm text-[#556358] leading-relaxed">
+                    <p><strong class="text-[#132117]">What We Collect:</strong> <span data-cms="docs.privacyCollectText">We only collect details needed to cook and deliver your meals smoothly — your name, phone number or email, saved delivery drop location, and order history (cart items also persist locally in your browser so your bag stays intact between the homepage and full menu).</span></p>
+                    <p><strong class="text-[#132117]">Payments &amp; Data Sharing:</strong> <span data-cms="docs.privacySharingText">Happy Tummy never stores raw card numbers or UPI PINs; online payments are processed via encrypted PCI-DSS compliant payment gateways. Information is shared strictly with active dispatch couriers for delivering your bowl and is never sold to third-party advertisers.</span></p>
+                    <p><strong class="text-[#132117]">Your Control:</strong> <span data-cms="docs.privacyRightsText">You can update delivery preferences or request complete account/order data deletion anytime by emailing our support desk.</span></p>
+                </div>
+            </section>
+
+            <!-- 5. Contact & Kitchen Info -->
+            <section id="contact" class="scroll-mt-32 bg-[#0E6233] text-white rounded-[26px] p-6 sm:p-9 shadow-lg overflow-hidden relative">
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-7">
+                        <span class="text-[10.5px] font-mono font-bold uppercase tracking-[0.18em] text-[#D9F99D] block mb-2" data-cms="contact.contactEyebrow">05 · DIRECT KITCHEN HELPLINE</span>
+                        <h2 class="font-serif font-bold text-2xl sm:text-3xl mb-2" data-cms="contact.contactHeading">Need Help With an Order?</h2>
+                        <p class="text-white/80 text-xs sm:text-sm leading-relaxed max-w-[46ch] mb-5" data-cms="contact.contactBody">
+                            Our kitchen support desk replies directly during prep hours for live dispatch tracking, allergen questions, or 2-hour quality replacements.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <a id="contact-email-link" href="mailto:hello@happytummykitchen.in" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#B6DD42] hover:bg-[#C5E955] text-[#09381C] font-bold text-xs shadow-sm transition-colors">
+                                <i class="ph-bold ph-envelope-simple text-sm" aria-hidden="true"></i>
+                                <span data-cms="contact.supportEmail">hello@happytummykitchen.in</span>
+                            </a>
+                            <a id="contact-phone-link" href="tel:+919825044110" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs transition-colors tabular-nums">
+                                <i class="ph-bold ph-phone text-sm" aria-hidden="true"></i>
+                                <span data-cms="contact.supportPhoneDisplay">+91 98250 44110</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5 text-xs space-y-2.5">
+                        <p class="font-mono uppercase tracking-[0.14em] text-[#D9F99D] font-bold text-[10.5px]" data-cms="contact.scheduleTitle">Cloud Kitchen Schedule</p>
+                        <div class="flex justify-between text-white/90">
+                            <span data-cms="timingsAndDelivery.weekdayLabel">Monday – Friday</span>
+                            <span class="font-bold tabular-nums" data-cms="timingsAndDelivery.weekdayHours">8:00 AM – 10:30 PM</span>
+                        </div>
+                        <div class="flex justify-between text-white/90">
+                            <span data-cms="timingsAndDelivery.weekendLabel">Saturday – Sunday</span>
+                            <span class="font-bold tabular-nums" data-cms="timingsAndDelivery.weekendHours">8:30 AM – 11:00 PM</span>
+                        </div>
+                        <p class="text-white/75 pt-1 border-t border-white/10 text-[11px]" data-cms="contact.scheduleNote">
+                            Operated fresh daily by Happy Tummy Cloud Kitchens. Free express dispatch unlocked automatically above ₹399.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="relative -mt-px w-full bg-[#072313] text-white py-12 sm:py-16 px-5 sm:px-10 md:px-14 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-14">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 pb-10 border-b border-white/10">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-full border border-white/75 flex items-center justify-center p-1.5 shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-white">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                            </svg>
+                        </div>
+                        <span class="font-sans font-extrabold text-xl tracking-tight text-white" data-cms="site.brandName">Happy Tummy</span>
+                    </div>
+                    <p class="text-white/75 text-xs sm:text-sm leading-relaxed max-w-[38ch]" data-cms="site.footerDescription">
+                        Fresh, clean nutrition delivered warm from our cloud kitchen. 100% Cold-Pressed Oils, Prebiotic Ferments, Zero Refined Sugars.
+                    </p>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="font-sans font-bold text-xs uppercase tracking-[0.14em] text-white/90 mb-4">Kitchen Operating Hours</h4>
+                    <ul class="text-xs sm:text-sm text-white/75 space-y-2.5 tabular-nums">
+                        <li class="flex justify-between">
+                            <span data-cms="timingsAndDelivery.weekdayLabel">Monday – Friday</span>
+                            <span class="font-semibold text-white" data-cms="timingsAndDelivery.weekdayHours">8:00 AM – 10:30 PM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span data-cms="timingsAndDelivery.weekendLabel">Saturday – Sunday</span>
+                            <span class="font-semibold text-white" data-cms="timingsAndDelivery.weekendHours">8:30 AM – 11:00 PM</span>
+                        </li>
+                        <li class="pt-2 text-[#D9F99D] font-semibold flex items-center gap-1.5">
+                            <i class="ph-bold ph-clock"></i> <span data-cms="timingsAndDelivery.expressBannerText">Express 35-min delivery active</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="font-sans font-bold text-xs uppercase tracking-[0.14em] text-white/90 mb-4">Quick Links</h4>
+                    <ul class="text-xs sm:text-sm text-white/80 space-y-2">
+                        <li><a href="index.html" class="hover:text-white transition-colors duration-150">Home</a></li>
+                        <li><a href="menu.html" class="hover:text-white transition-colors duration-150">Full Signature Menu (8)</a></li>
+                        <li><a href="#faqs" class="hover:text-white transition-colors duration-150">FAQs &amp; Delivery</a></li>
+                        <li><a href="#refunds" class="hover:text-white transition-colors duration-150">Refunds &amp; Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-7 flex flex-col sm:flex-row items-center justify-between text-xs text-white/65 gap-4 text-center sm:text-left">
+                <p data-cms="site.copyrightText">© 2026 Happy Tummy Inc. All culinary rights reserved.</p>
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                    <a href="#privacy" class="hover:text-white transition-colors duration-150 py-1">Privacy Policy</a>
+                    <a href="#terms" class="hover:text-white transition-colors duration-150 py-1">Terms of Service</a>
+                    <a href="#refunds" class="hover:text-white transition-colors duration-150 py-1">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Bottom Dock (< 768px Only) -->
+    <div id="mobile-bottom-dock" class="md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none flex justify-center">
+        <nav aria-label="Mobile bottom navigation" class="w-full max-w-md bg-[#0B361B]/95 backdrop-blur-md rounded-full p-1.5 shadow-[0_12px_32px_rgba(7,35,19,0.34)] border border-white/10 grid grid-cols-4 gap-0.5 pointer-events-auto">
+            <a href="index.html" class="dock-nav-item flex flex-col items-center justify-center py-1 rounded-full text-white/80 hover:text-white transition-colors">
+                <span class="dock-icon-pill px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-house text-[17px]" aria-hidden="true"></i>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none">Home</span>
+            </a>
+            <a href="menu.html" class="dock-nav-item flex flex-col items-center justify-center py-1 rounded-full text-white/80 hover:text-white transition-colors">
+                <span class="dock-icon-pill px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-book-open text-[17px]" aria-hidden="true"></i>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none">Menu</span>
+            </a>
+            <a href="#faqs" class="dock-nav-item is-active flex flex-col items-center justify-center py-1 rounded-full text-white transition-colors" aria-current="page">
+                <span class="dock-icon-pill bg-[#B6DD42] text-[#09381C] px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-question text-[17px]" aria-hidden="true"></i>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none text-[#C8E858]">FAQs</span>
+            </a>
+            <button id="dock-cart-btn" type="button" aria-label="Open Cart" aria-expanded="false" aria-controls="cart-drawer" class="dock-nav-item flex flex-col items-center justify-center py-1 rounded-full text-white/85 hover:text-white transition-colors">
+                <span class="dock-icon-pill relative px-3.5 py-0.5 rounded-full flex items-center justify-center mb-0.5">
+                    <i class="ph-bold ph-shopping-bag text-[17px]" aria-hidden="true"></i>
+                    <span class="cart-badge-count tabular-nums absolute -top-1 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#B6DD42] text-[#09381C] text-[9.5px] font-extrabold flex items-center justify-center shadow-sm">1</span>
+                </span>
+                <span class="text-[10.5px] font-semibold leading-none">Cart</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Shared Interactive Slide-Over Cart Drawer -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-[#132117]/60 backdrop-blur-sm opacity-0 pointer-events-none"></div>
+    <div id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-heading" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full flex flex-col">
+        <div class="p-4 sm:p-6 pt-[max(1rem,env(safe-area-inset-top))] border-b border-[#132117]/10 flex items-center justify-between bg-[#F7F9F4]">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-bold ph-shopping-bag text-xl text-[#0E6233]" aria-hidden="true"></i>
+                <h3 id="cart-drawer-heading" class="font-sans font-extrabold text-lg sm:text-xl text-[#132117]">Your Fresh Order</h3>
+                <span id="cart-drawer-badge" class="tabular-nums bg-[#0E6233] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">1</span>
+            </div>
+            <button id="close-cart-drawer" type="button" aria-label="Close Cart Drawer" class="w-11 h-11 rounded-full bg-[#F7F9F4] hover:bg-[#EAF3EB] text-[#132117] flex items-center justify-center transition-colors duration-150">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4"></div>
+
+        <div class="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-[#F7F9F4] border-t border-[#132117]/10">
+            <div class="space-y-2 mb-4 text-sm tabular-nums">
+                <div class="flex justify-between text-[#556358]">
+                    <span>Dish Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold text-[#132117]">₹229</span>
+                </div>
+                <div class="flex justify-between text-[#556358]">
+                    <span>Express Delivery (Free ₹399+)</span>
+                    <span id="cart-delivery" class="font-semibold text-[#132117]">₹39</span>
+                </div>
+                <div class="flex justify-between text-base sm:text-lg font-extrabold text-[#132117] pt-2 border-t border-[#132117]/10">
+                    <span>Order Total</span>
+                    <span id="cart-total">₹268</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="w-full min-h-[48px] py-3.5 rounded-full bg-[#0E6233] hover:bg-[#094524] text-white font-bold text-sm shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
+                <span>Checkout Clean Order</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Shared Toast -->
+    <div id="cart-toast" class="fixed left-4 right-4 sm:left-auto sm:right-8 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] sm:bottom-8 z-50 bg-[#132117] text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl border border-white/10 flex items-center justify-between sm:justify-start gap-3.5 transform translate-y-16 opacity-0 pointer-events-none transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-[#84CC16]/20 text-[#a3e635] flex items-center justify-center shrink-0">
+                <i class="ph-fill ph-check-circle text-xl"></i>
+            </div>
+            <div class="text-xs min-w-0">
+                <p class="font-bold text-white">Added to Your Order</p>
+                <p class="text-white/75 truncate" id="toast-flavor">Falafel Salad</p>
+            </div>
+        </div>
+        <button id="toast-view-cart" class="ml-2 text-xs font-bold text-[#a3e635] hover:text-white underline underline-offset-2 min-h-[36px] px-1 shrink-0">
+            View Cart
+        </button>
+    </div>
+
+    <script src="script.js?v=hd50"></script>
+</body>
+</html>

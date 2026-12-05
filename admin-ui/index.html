@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Kitchen Studio — Happy Tummy CMS</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/admin-assets/admin.css">
+</head>
+<body>
+    <!-- LOGIN SCREEN -->
+    <main id="login-view" class="login-shell">
+        <section class="login-card" aria-labelledby="login-heading">
+            <div class="brand-row">
+                <div class="brand-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="brand-title">Happy Tummy</span>
+                    <span class="brand-sub">SANITY-BACKED OWNER CMS</span>
+                </div>
+            </div>
+
+            <h1 id="login-heading" class="login-heading">Kitchen Owner Sign In</h1>
+            <p class="login-desc">Enter your master owner passphrase to manage menu dishes, timings, nutrition, photos, and legal policies.</p>
+
+            <form id="login-form" novalidate>
+                <label class="field-label" for="admin-password-input">Owner Password</label>
+                <div class="password-wrap">
+                    <input id="admin-password-input" type="password" autocomplete="current-password" required placeholder="Enter your high-entropy passphrase">
+                    <button id="toggle-password-btn" type="button" class="toggle-pw-btn" aria-label="Show password">Show</button>
+                </div>
+
+                <p id="login-error" class="error-banner hidden" role="alert"></p>
+
+                <button id="login-submit-btn" type="submit" class="btn-primary btn-full">Unlock Kitchen Studio</button>
+            </form>
+
+            <div class="login-foot">
+                <a href="/new-design/" class="back-link">← Return to Public Site</a>
+                <span class="sec-note">scrypt · HttpOnly SameSite=Strict</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- AUTHENTICATED CMS DASHBOARD -->
+    <div id="studio-view" class="studio-shell hidden">
+        <header class="studio-topbar">
+            <div class="topbar-left">
+                <div class="brand-badge small" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </div>
+                <div>
+                    <strong class="topbar-brand">Happy Tummy Studio</strong>
+                    <span id="sync-status-pill" class="sync-pill">Loaded</span>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <a href="/new-design/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Live Site ↗</a>
+                <button id="save-publish-btn" type="button" class="btn-lime">Save &amp; Publish</button>
+                <button id="logout-btn" type="button" class="btn-ghost">Log Out</button>
+            </div>
+        </header>
+
+        <div class="studio-layout">
+            <nav class="studio-sidebar" aria-label="CMS Sections">
+                <button type="button" class="nav-tab is-active" data-tab="kitchen">Kitchen, Timings &amp; Contact</button>
+                <button type="button" class="nav-tab" data-tab="hero">Hero &amp; Clean Standards</button>
+                <button type="button" class="nav-tab" data-tab="categories">Menu Categories</button>
+                <button type="button" class="nav-tab" data-tab="dishes">Dishes, Images &amp; Nutrition</button>
+                <button type="button" class="nav-tab" data-tab="docs">FAQs &amp; Legal Docs</button>
+                <button type="button" class="nav-tab" data-tab="reviews">Customer Reviews</button>
+                <button type="button" class="nav-tab" data-tab="sanity">Sanity Backend &amp; Export</button>
+            </nav>
+
+            <section id="studio-panels" class="studio-content" aria-live="polite"></section>
+        </div>
+    </div>
+
+    <div id="admin-toast" class="admin-toast hidden" role="status"></div>
+
+    <script src="/admin-assets/admin.js"></script>
+</body>
+</html>

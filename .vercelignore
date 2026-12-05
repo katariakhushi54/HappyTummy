@@ -1,0 +1,17 @@
+.git
+.next
+.agents
+.env*
+cms-data
+cms-uploads
+dist-public
+UI-Branch
+tests
+app
+components
+data
+docs
+sanity
+public
+update_copy.py
+update_visit.py
